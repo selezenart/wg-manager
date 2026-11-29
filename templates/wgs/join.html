@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% blocktranslate with wg=invite.wg.name %}Join {{ wg }}?{% endblocktranslate %}</h1>
+<form method="post" class="card">
+  {% csrf_token %}
+  <p>{% blocktranslate with name=invite.created_by.name %}{{ name }} invited you to share expenses, the Putzplan and the shopping list.{% endblocktranslate %}</p>
+  <button type="submit">{% translate "Join WG" %}</button>
+</form>
+{% endblock %}

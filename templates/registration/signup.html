@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sign up" %} · WG Manager{% endblock %}
+{% block content %}
+<h1>{% translate "Create an account" %}</h1>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button type="submit">{% translate "Sign up" %}</button>
+</form>
+<p>{% translate "Already have an account?" %}
+  <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Log in" %}</a>
+</p>
+{% endblock %}

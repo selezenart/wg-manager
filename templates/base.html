@@ -1,0 +1,43 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WG Manager{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'wgs:list' %}">WG Manager</a>
+    <nav>
+      {% if user.is_authenticated %}
+        <span class="muted">{{ user.name }}</span>
+        <form method="post" action="{% url 'logout' %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="link">{% translate "Log out" %}</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">{% translate "Log in" %}</a>
+        <a href="{% url 'signup' %}">{% translate "Sign up" %}</a>
+      {% endif %}
+      <form method="post" action="{% url 'set_language' %}" class="inline">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="language" onchange="this.form.submit()" aria-label="{% translate 'Language' %}">
+          {% get_available_languages as LANGUAGES %}
+          {% for code, name in LANGUAGES %}
+            <option value="{{ code }}" {% if code == LANG %}selected{% endif %}>{{ code|upper }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </nav>
+  </header>
+  <main>
+    {% for message in messages %}
+      <p class="flash flash-{{ message.tags }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

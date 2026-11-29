@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ wg.name }} · WG Manager{% endblock %}
+{% block content %}
+<h1>{{ wg.name }}</h1>
+
+<h2>{% translate "Flatmates" %}</h2>
+<ul class="list card">
+  {% for m in members %}
+    <li>
+      <span>
+        {{ m.user.name }}
+        {% if m.is_admin %}<span class="badge">{% translate "Admin" %}</span>{% endif %}
+        {% if m.pk == membership.pk %}<span class="muted">({% translate "you" %})</span>{% endif %}
+      </span>
+      {% if membership.is_admin and m.pk != membership.pk %}
+        <form method="post" action="{% url 'wgs:remove_member' wg.pk m.pk %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="danger">{% translate "Remove" %}</button>
+        </form>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+
+{% if membership.is_admin %}
+  <h2>{% translate "Invite a flatmate" %}</h2>
+  <div class="card">
+    {% if invite %}
+      <p class="muted">{% blocktranslate with date=invite.expires_at|date:"j M Y" %}Anyone with this link can join until {{ date }}.{% endblocktranslate %}</p>
+      <div class="copy">
+        <input type="text" readonly value="{{ invite_url }}" id="invite-url" aria-label="{% translate 'Invite link' %}">
+        <button type="button" class="secondary" onclick="navigator.clipboard.writeText(document.getElementById('invite-url').value)">{% translate "Copy" %}</button>
+      </div>
+    {% endif %}
+    <form method="post" action="{% url 'wgs:invite_create' wg.pk %}" style="margin-top:0.75rem">
+      {% csrf_token %}
+      <button type="submit" class="{% if invite %}secondary{% endif %}">
+        {% if invite %}{% translate "Create a new link" %}{% else %}{% translate "Create invite link" %}{% endif %}
+      </button>
+    </form>
+  </div>
+{% endif %}
+
+<form method="post" action="{% url 'wgs:leave' wg.pk %}">
+  {% csrf_token %}
+  <button type="submit" class="danger">{% translate "Leave WG" %}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Your WGs" %}</h1>
+{% if wgs %}
+  <ul class="list card">
+    {% for wg in wgs %}
+      <li><a href="{{ wg.get_absolute_url }}">{{ wg.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">{% translate "You are not in a WG yet. Create one, or open an invite link from a flatmate." %}</p>
+{% endif %}
+
+<h2>{% translate "Create a WG" %}</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">{% translate "Create" %}</button>
+</form>
+{% endblock %}
