@@ -55,24 +55,25 @@ class ExpenseForm(forms.Form):
 
         shares = {}
         if expense is not None:
-            shares = {s.user_id: s for s in expense.shares.all()}
+            shares = self.existing_shares(expense)
             self.initial.update(
                 description=expense.description,
                 amount=cents_to_input(expense.amount_cents),
-                date=expense.date,
                 payer=expense.payer_id,
                 split_type=expense.split_type,
             )
+            self.initial.update(self.existing_initial(expense))
         else:
             self.initial.update(
                 date=timezone.localdate(),
                 payer=actor.pk if actor.pk in member_ids else None,
                 split_type=splits.EQUAL,
             )
-            del self.fields["clear_receipt"]
+            if "clear_receipt" in self.fields:
+                del self.fields["clear_receipt"]
 
         for user in self.members:
-            share = shares.get(user.pk)
+            share = shares.get(user.pk)  # (amount_cents, weight) or None
             in_split = share is not None if expense else True
             self.fields[f"in_{user.pk}"] = forms.BooleanField(
                 required=False, initial=in_split, label=user.name
@@ -81,14 +82,21 @@ class ExpenseForm(forms.Form):
                 required=False,
                 min_value=0,
                 max_value=1000,
-                initial=(share.weight or 1) if share else (0 if expense else 1),
+                initial=(share[1] or 1) if share else (0 if expense else 1),
                 widget=forms.NumberInput(attrs={"inputmode": "numeric"}),
             )
             self.fields[f"exact_{user.pk}"] = forms.CharField(
                 required=False,
-                initial=cents_to_input(share.amount_cents) if share else "",
+                initial=cents_to_input(share[0]) if share else "",
                 widget=forms.TextInput(attrs={"inputmode": "decimal", "placeholder": "0,00"}),
             )
+
+    def existing_shares(self, expense):
+        """{user_id: (amount_cents, weight)} for the object being edited."""
+        return {s.user_id: (s.amount_cents, s.weight) for s in expense.shares.all()}
+
+    def existing_initial(self, expense):
+        return {"date": expense.date}
 
     def member_rows(self):
         return [
@@ -135,4 +143,67 @@ class ExpenseForm(forms.Form):
                 splits.compute_shares(split_type, total, payer.pk, split)
             except splits.SplitError as exc:
                 self.add_error("split_type", str(exc))
+        return data
+
+
+class RecurringExpenseForm(ExpenseForm):
+    """The expense form with a day of the month instead of a date, and no receipt."""
+
+    day_of_month = forms.IntegerField(
+        label=_("Day of the month"),
+        min_value=1,
+        max_value=31,
+        help_text=_("Day 31 falls on the last day of shorter months."),
+        widget=forms.NumberInput(attrs={"inputmode": "numeric"}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in ("date", "receipt", "clear_receipt"):
+            self.fields.pop(name, None)
+        self.fields["description"].widget.attrs["placeholder"] = _("e.g. Internet")
+        if self.expense is None:
+            self.initial.setdefault("day_of_month", 1)
+
+    def existing_shares(self, recurring):
+        split = recurring.split_for_service()
+        try:
+            amounts = splits.compute_shares(
+                recurring.split_type, recurring.amount_cents, recurring.payer_id, split
+            )
+        except splits.SplitError:
+            amounts = {}
+        weights = split if recurring.split_type == splits.SHARES else {}
+        return {uid: (cents, weights.get(uid)) for uid, cents in amounts.items()}
+
+    def existing_initial(self, recurring):
+        return {"day_of_month": recurring.day_of_month}
+
+
+class SettlementForm(forms.Form):
+    """Record a payment. The settle-up page pre-fills it from a suggestion."""
+
+    from_user = forms.ModelChoiceField(label=_("From"), queryset=None, empty_label=None)
+    to_user = forms.ModelChoiceField(label=_("To"), queryset=None, empty_label=None)
+    amount = forms.CharField(
+        label=_("Amount (€)"),
+        widget=forms.TextInput(attrs={"inputmode": "decimal", "placeholder": "12,50"}),
+    )
+
+    def __init__(self, *args, people, **kwargs):
+        super().__init__(*args, **kwargs)
+        ids = [u.pk for u in people]
+        for name in ("from_user", "to_user"):
+            self.fields[name].queryset = get_user_model().objects.filter(pk__in=ids)
+
+    def clean_amount(self):
+        try:
+            return parse_euro(self.cleaned_data["amount"])
+        except ValueError as exc:
+            raise forms.ValidationError(str(exc)) from exc
+
+    def clean(self):
+        data = super().clean()
+        if data.get("from_user") and data.get("from_user") == data.get("to_user"):
+            raise forms.ValidationError(_("A payment needs two different people."))
         return data

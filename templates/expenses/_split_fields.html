@@ -1,0 +1,26 @@
+{% load i18n %}
+<fieldset class="split">
+  <legend>{{ form.split_type.label }}</legend>
+  {{ form.split_type }}
+  {{ form.split_type.errors }}
+  <table class="split-table">
+    <thead>
+      <tr>
+        <th>{% translate "Who" %}</th>
+        <th data-split="equal">{% translate "In" %}</th>
+        <th data-split="shares">{% translate "Shares" %}</th>
+        <th data-split="exact">{% translate "Amount" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in form.member_rows %}
+        <tr>
+          <td><label for="{{ row.include.id_for_label }}">{{ row.user.name }}</label></td>
+          <td data-split="equal">{{ row.include }}</td>
+          <td data-split="shares">{{ row.weight }} {{ row.weight.errors }}</td>
+          <td data-split="exact">{{ row.exact }} {{ row.exact.errors }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</fieldset>

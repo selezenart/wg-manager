@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load i18n money %}
+{% block title %}{% translate "Settle up" %} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'expenses:list' wg.pk %}">← {% translate "Expenses" %}</a></p>
+<h1>{% translate "Settle up" %}</h1>
+
+{% if suggestions %}
+  <p>{% blocktranslate count n=suggestions|length %}One transfer clears every debt:{% plural %}These {{ n }} transfers clear every debt:{% endblocktranslate %}</p>
+  <ul class="list card">
+    {% for s in suggestions %}
+      <li>
+        <span>
+          <strong>{{ s.from_user.name }}</strong> → <strong>{{ s.to_user.name }}</strong>
+          <span class="amount">{{ s.cents|euro }}</span>
+        </span>
+        {% if s.can_record %}
+          <form method="post" action="{% url 'expenses:settlement_create' wg.pk %}" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="from_user" value="{{ s.from_user.pk }}">
+            <input type="hidden" name="to_user" value="{{ s.to_user.pk }}">
+            <input type="hidden" name="amount" value="{{ s.amount_input }}">
+            <button type="submit" class="secondary">{% translate "Mark as paid" %}</button>
+          </form>
+        {% else %}
+          <span class="helptext">{% blocktranslate with a=s.from_user.name b=s.to_user.name %}{{ a }} or {{ b }} can mark this{% endblocktranslate %}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="flash">{% translate "Everyone is settled up. 🎉" %}</p>
+{% endif %}
+
+<details class="card">
+  <summary>{% translate "Record a different payment" %}</summary>
+  <form method="post" action="{% url 'expenses:settlement_create' wg.pk %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% translate "Record payment" %}</button>
+  </form>
+</details>
+
+<h2>{% translate "Balances" %}</h2>
+<ul class="list card">
+  {% for b in balances %}
+    <li>
+      <span>{{ b.user.name }}{% if not b.is_member %} <span class="muted">({% translate "moved out" %})</span>{% endif %}</span>
+      <span class="amount {% if b.cents > 0 %}pos{% elif b.cents < 0 %}neg{% endif %}">{{ b.cents|euro }}</span>
+    </li>
+  {% endfor %}
+</ul>
+
+<h2>{% translate "Recorded payments" %}</h2>
+{% if settlements %}
+  <ul class="list card">
+    {% for s in settlements %}
+      <li>
+        <span{% if s.deleted_at %} class="muted"{% endif %}>
+          {% if s.deleted_at %}<s>{% endif %}{{ s.from_user.name }} → {{ s.to_user.name }} · {{ s.amount_cents|euro }}{% if s.deleted_at %}</s>{% endif %}
+          <span class="helptext">
+            {{ s.paid_at|date:"j M Y" }} · {% blocktranslate with name=s.created_by.name %}recorded by {{ name }}{% endblocktranslate %}
+            {% if s.deleted_at %} · {% blocktranslate with name=s.deleted_by.name %}undone by {{ name }}{% endblocktranslate %}{% endif %}
+          </span>
+        </span>
+        {% if s.can_undo %}
+          <form method="post" action="{% url 'expenses:settlement_undo' wg.pk s.pk %}" class="inline"
+                onsubmit="return confirm('{% translate "Undo this payment? Balances go back to before it." %}')">
+            {% csrf_token %}
+            <button type="submit" class="danger">{% translate "Undo" %}</button>
+          </form>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">{% translate "No payments recorded yet." %}</p>
+{% endif %}
+{% endblock %}

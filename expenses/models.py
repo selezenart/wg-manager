@@ -3,7 +3,11 @@ import uuid
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import FileExtensionValidator, MinValueValidator
+from django.core.validators import (
+    FileExtensionValidator,
+    MaxValueValidator,
+    MinValueValidator,
+)
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -74,12 +78,31 @@ class Expense(models.Model):
         blank=True,
         related_name="+",
     )
+    # Set when the monthly job created this expense from a RecurringExpense.
+    recurring_source = models.ForeignKey(
+        "RecurringExpense",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="expenses",
+    )
+    # First day of the month this expense was created for.
+    recurring_period = models.DateField(null=True, blank=True)
 
     objects = ExpenseQuerySet.as_manager()
 
     class Meta:
         ordering = ["-date", "-created_at"]
         indexes = [models.Index(fields=["wg", "deleted_at", "-date"])]
+        constraints = [
+            # The database itself makes the monthly job idempotent: one expense
+            # per recurring cost per month, even if the job runs twice at once.
+            # A deleted instance still counts, so deleting it doesn't make it come back.
+            models.UniqueConstraint(
+                fields=["recurring_source", "recurring_period"],
+                name="one_expense_per_recurring_cost_and_month",
+            )
+        ]
 
     def __str__(self):
         return f"{self.description} ({self.amount_cents / 100:.2f} €)"
@@ -132,3 +155,90 @@ class ExpenseRevision(models.Model):
 
     def __str__(self):
         return f"{self.expense_id} {self.action} by {self.actor}"
+
+
+class SettlementQuerySet(models.QuerySet):
+    def live(self):
+        return self.filter(deleted_at__isnull=True)
+
+
+class Settlement(models.Model):
+    """A bank transfer between flatmates, recorded in the app. It changes
+    balances like an expense would: the sender's goes up, the receiver's down."""
+
+    wg = models.ForeignKey(WG, on_delete=models.CASCADE, related_name="settlements")
+    from_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="settlements_sent"
+    )
+    to_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="settlements_received"
+    )
+    amount_cents = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    paid_at = models.DateTimeField(default=timezone.now)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    deleted_at = models.DateTimeField(null=True, blank=True)
+    deleted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+
+    objects = SettlementQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-paid_at", "-pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(from_user=models.F("to_user")),
+                name="settlement_between_two_people",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.from_user} → {self.to_user}: {self.amount_cents / 100:.2f} €"
+
+
+class RecurringExpense(models.Model):
+    """A monthly cost like internet or Rundfunkbeitrag. The scheduled job turns
+    it into a normal Expense once per month on `day_of_month`."""
+
+    wg = models.ForeignKey(WG, on_delete=models.CASCADE, related_name="recurring_expenses")
+    payer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    description = models.CharField(_("description"), max_length=200)
+    amount_cents = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    split_type = models.CharField(
+        max_length=10, choices=Expense.SplitType.choices, default=Expense.SplitType.EQUAL
+    )
+    # Same shape as the `split` argument of splits.compute_shares, with string
+    # keys because JSON has no integer keys.
+    split = models.JSONField()
+    day_of_month = models.PositiveSmallIntegerField(
+        _("day of month"),
+        validators=[MinValueValidator(1), MaxValueValidator(31)],
+        help_text=_("Days after the end of a short month fall on its last day."),
+    )
+    active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    # Why the last run skipped this cost (e.g. the payer moved out), shown in the app.
+    last_error = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        ordering = ["day_of_month", "description"]
+
+    def __str__(self):
+        return f"{self.description} (day {self.day_of_month})"
+
+    def split_for_service(self):
+        """The stored split with integer user ids again."""
+        if isinstance(self.split, list):
+            return [int(uid) for uid in self.split]
+        return {int(uid): int(v) for uid, v in self.split.items()}

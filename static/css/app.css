@@ -75,3 +75,7 @@ fieldset.split > div label { display: inline-flex; gap: 0.35rem; font-weight: 40
 .changes li { display: list-item; border: 0; padding: 0.1rem 0; }
 
 .badge { font-size: 0.75rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #e8f2ec; color: var(--accent); }
+
+details.card summary { cursor: pointer; font-weight: 500; }
+details.card[open] summary { margin-bottom: 0.5rem; }
+.helptext.error { color: var(--danger); }

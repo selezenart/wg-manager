@@ -1,0 +1,17 @@
+<script>
+  // Show only the inputs for the chosen split type. Without JS, all columns show.
+  (function () {
+    var form = document.getElementById("expense-form");
+    function update() {
+      var checked = form.querySelector("input[name=split_type]:checked");
+      var type = checked ? checked.value : "equal";
+      form.querySelectorAll("[data-split]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-split") !== type;
+      });
+    }
+    form.addEventListener("change", function (e) {
+      if (e.target.name === "split_type") update();
+    });
+    update();
+  })();
+</script>

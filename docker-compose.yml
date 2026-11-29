@@ -1,4 +1,19 @@
-# Week 1: web + PostgreSQL. Redis and the Celery worker join in week 3.
+# web (Django + gunicorn), worker and beat (Celery), Redis and PostgreSQL.
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://${POSTGRES_USER:-wg}:${POSTGRES_PASSWORD:-wg}@db:5432/${POSTGRES_DB:-wg}
+    CELERY_BROKER_URL: redis://redis:6379/0
+    ALLOWED_HOSTS: localhost,127.0.0.1
+  volumes:
+    - media:/app/media
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
 services:
   db:
     image: postgres:17
@@ -14,19 +29,32 @@ services:
       timeout: 3s
       retries: 20
 
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
   web:
-    build: .
-    env_file: .env
+    <<: *app
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-wg}:${POSTGRES_PASSWORD:-wg}@db:5432/${POSTGRES_DB:-wg}
+      CELERY_BROKER_URL: redis://redis:6379/0
       ALLOWED_HOSTS: localhost,127.0.0.1
+      RUN_MIGRATIONS: "1"
     ports:
       - "8000:8000"
-    volumes:
-      - media:/app/media
-    depends_on:
-      db:
-        condition: service_healthy
+
+  worker:
+    <<: *app
+    command: ["celery", "-A", "config", "worker", "--loglevel=info"]
+
+  beat:
+    <<: *app
+    command: ["celery", "-A", "config", "beat", "--loglevel=info",
+              "--schedule=/tmp/celerybeat-schedule"]
 
 volumes:
   pgdata:

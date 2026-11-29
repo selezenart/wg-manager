@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Monthly cost" %} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'expenses:recurring' wg.pk %}">← {% translate "Monthly costs" %}</a></p>
+<h1>{% if item %}{% translate "Edit monthly cost" %}{% else %}{% translate "Add monthly cost" %}{% endif %}</h1>
+
+{% if item.last_error %}<p class="flash flash-error">⚠ {{ item.last_error }}</p>{% endif %}
+
+<form method="post" class="card" id="expense-form">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <p>{{ form.description.label_tag }} {{ form.description }} {{ form.description.errors }}</p>
+  <p>{{ form.amount.label_tag }} {{ form.amount }} {{ form.amount.errors }}</p>
+  <p>{{ form.day_of_month.label_tag }} {{ form.day_of_month }} <span class="helptext">{{ form.day_of_month.help_text }}</span> {{ form.day_of_month.errors }}</p>
+  <p>{{ form.payer.label_tag }} {{ form.payer }} {{ form.payer.errors }}</p>
+  {% include "expenses/_split_fields.html" %}
+  <button type="submit">{% translate "Save" %}</button>
+</form>
+{% include "expenses/_split_script.html" %}
+{% endblock %}

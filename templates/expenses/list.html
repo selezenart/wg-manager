@@ -10,7 +10,11 @@
   {% elif my_balance < 0 %}{% blocktranslate with a=my_balance|euro_abs %}You owe {{ a }}.{% endblocktranslate %}
   {% else %}{% translate "You are settled up." %}{% endif %}
 </p>
-<p><a class="button" href="{% url 'expenses:create' wg.pk %}">{% translate "Add expense" %}</a></p>
+<div class="actions">
+  <a class="button" href="{% url 'expenses:create' wg.pk %}">{% translate "Add expense" %}</a>
+  <a class="button secondary" href="{% url 'expenses:settle' wg.pk %}">{% translate "Settle up" %}</a>
+  <a class="button secondary" href="{% url 'expenses:recurring' wg.pk %}">{% translate "Monthly costs" %}</a>
+</div>
 
 <h2>{% translate "Balances" %}</h2>
 <ul class="list card">

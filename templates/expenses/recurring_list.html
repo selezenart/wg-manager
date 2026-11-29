@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n money %}
+{% block title %}{% translate "Monthly costs" %} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'expenses:list' wg.pk %}">← {% translate "Expenses" %}</a></p>
+<h1>{% translate "Monthly costs" %}</h1>
+<p class="muted">{% translate "Internet, Rundfunkbeitrag, electricity: added as an expense automatically every month." %}</p>
+<p><a class="button" href="{% url 'expenses:recurring_create' wg.pk %}">{% translate "Add monthly cost" %}</a></p>
+
+{% if items %}
+  <ul class="list card">
+    {% for item in items %}
+      <li>
+        <span{% if not item.active %} class="muted"{% endif %}>
+          <a href="{% url 'expenses:recurring_edit' wg.pk item.pk %}">{{ item.description }}</a>
+          <span class="amount">{{ item.amount_cents|euro }}</span>
+          <span class="helptext">
+            {% blocktranslate with day=item.day_of_month name=item.payer.name %}every month on day {{ day }} · paid by {{ name }}{% endblocktranslate %}
+            {% if not item.active %} · {% translate "paused" %}{% endif %}
+          </span>
+          {% if item.last_error %}<span class="helptext error">⚠ {{ item.last_error }}</span>{% endif %}
+        </span>
+        <form method="post" action="{% url 'expenses:recurring_toggle' wg.pk item.pk %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="secondary">{% if item.active %}{% translate "Pause" %}{% else %}{% translate "Resume" %}{% endif %}</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">{% translate "No monthly costs yet." %}</p>
+{% endif %}
+{% endblock %}

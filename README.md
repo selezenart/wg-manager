@@ -4,8 +4,8 @@ A web app for shared flats (WGs) in Germany: shared expenses settled with the
 fewest bank transfers, a fair rotating Putzplan, and a shared shopping list.
 Built with Django.
 
-> Status: week 2 of 6. Accounts, WGs, invite links, expenses and balances work.
-> Settle-up, Putzplan, shopping list and the REST API come next.
+> Status: week 3 of 6. Accounts, WGs, invite links, expenses, balances,
+> settle-up and monthly costs work. Putzplan, shopping list and the REST API come next.
 
 ## Run it
 
@@ -70,3 +70,39 @@ thin and the rules are tested directly.
   is a soft delete: the expense drops out of balances but its history stays.
 - Receipts are never public files. They are served only through a view that
   checks WG membership first.
+
+## Settle up: fewest transfers
+
+`expenses/settle.py` turns balances into bank transfers. Finding the truly
+minimal number of transfers is NP-hard (it hides a subset-sum problem), so it
+uses a greedy method that guarantees **at most n − 1 transfers** for n people
+with a non-zero balance:
+
+1. Pair people whose debts match exactly (one transfer closes two balances).
+2. Then the person who owes the most pays the person owed the most, as much
+   as possible. Every transfer closes at least one balance.
+
+Ties go to the lowest user id, so the suggestion is stable. Property tests
+check, for random balances, that paying the suggestions leaves every balance
+at exactly 0 and nobody both pays and receives. Recorded payments
+(`Settlement`) count towards balances and can be undone by the two people
+involved or a WG admin.
+
+## Monthly costs and background jobs
+
+Internet, Rundfunkbeitrag and the like are `RecurringExpense`s. Celery beat
+runs `expenses.tasks.create_recurring_expenses` every morning; a Celery worker
+picks it up through Redis. The job is idempotent: a unique constraint on
+(recurring cost, month) means running it twice, or two runs at once, still
+creates one expense per month. If the server was down on the due day, the
+next run that month catches up. Day 31 falls on the last day of shorter
+months. When a cost can't be created (say the payer moved out) it is skipped
+and the reason shows in the app.
+
+Run the job by hand with:
+
+```bash
+python manage.py shell -c "from expenses.services import run_recurring_expenses; print(run_recurring_expenses())"
+```
+
+For a local demo WG with three flatmates: `python manage.py seed_demo` (DEBUG only).

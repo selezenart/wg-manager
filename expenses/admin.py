@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Expense, ExpenseRevision, ExpenseShare
+from .models import Expense, ExpenseRevision, ExpenseShare, RecurringExpense, Settlement
 from .money import format_euro
 
 
@@ -65,3 +65,37 @@ class ExpenseRevisionAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         return False
+
+
+@admin.register(Settlement)
+class SettlementAdmin(admin.ModelAdmin):
+    list_display = ["wg", "from_user", "to_user", "amount", "paid_at", "created_by", "is_live"]
+    list_filter = ["wg", ("deleted_at", admin.EmptyFieldListFilter)]
+    list_select_related = ["wg", "from_user", "to_user", "created_by"]
+    readonly_fields = [
+        "wg", "from_user", "to_user", "amount_cents", "paid_at", "created_by",
+        "deleted_at", "deleted_by",
+    ]
+
+    @admin.display(description="Amount", ordering="amount_cents")
+    def amount(self, obj):
+        return format_euro(obj.amount_cents)
+
+    @admin.display(description="Live", boolean=True)
+    def is_live(self, obj):
+        return obj.deleted_at is None
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(RecurringExpense)
+class RecurringExpenseAdmin(admin.ModelAdmin):
+    list_display = ["description", "wg", "payer", "amount", "day_of_month", "active", "last_error"]
+    list_filter = ["active", "wg"]
+    list_select_related = ["wg", "payer"]
+    readonly_fields = ["wg", "payer", "split_type", "split", "created_by", "created_at"]
+
+    @admin.display(description="Amount", ordering="amount_cents")
+    def amount(self, obj):
+        return format_euro(obj.amount_cents)
