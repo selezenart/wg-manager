@@ -6,6 +6,10 @@ go to the payer first, then by lowest user id. So the result is always
 deterministic and the shares always sum to the total.
 """
 
+from django.utils.translation import gettext as _
+
+from .money import format_euro
+
 
 class SplitError(ValueError):
     pass
@@ -23,14 +27,14 @@ def _tie_order(user_ids, payer_id):
 def split_by_weights(total, weights, payer_id):
     """Split `total` cents in proportion to integer `weights` {user_id: weight}."""
     if total <= 0:
-        raise SplitError("The total must be more than 0.")
+        raise SplitError(_("The total must be more than 0."))
     weights = {uid: int(w) for uid, w in weights.items()}
     if any(w < 0 for w in weights.values()):
-        raise SplitError("Shares cannot be negative.")
+        raise SplitError(_("Shares cannot be negative."))
     weights = {uid: w for uid, w in weights.items() if w > 0}
     weight_sum = sum(weights.values())
     if weight_sum == 0:
-        raise SplitError("Choose at least one person to share this.")
+        raise SplitError(_("Choose at least one person to share this."))
 
     result, remainders = {}, {}
     for uid, w in weights.items():
@@ -50,18 +54,26 @@ def split_equal(total, participant_ids, payer_id):
 def split_exact(total, amounts):
     """Use the given amounts {user_id: cents}; they must add up to `total`."""
     if total <= 0:
-        raise SplitError("The total must be more than 0.")
+        raise SplitError(_("The total must be more than 0."))
     amounts = {uid: int(c) for uid, c in amounts.items() if int(c) != 0}
     if any(c < 0 for c in amounts.values()):
-        raise SplitError("Amounts cannot be negative.")
+        raise SplitError(_("Amounts cannot be negative."))
     if not amounts:
-        raise SplitError("Choose at least one person to share this.")
-    diff = total - sum(amounts.values())
-    if diff != 0:
-        raise SplitError(
-            f"The amounts add up to {sum(amounts.values())} cents, "
-            f"but the total is {total} cents ({diff:+d})."
-        )
+        raise SplitError(_("Choose at least one person to share this."))
+    entered = sum(amounts.values())
+    if entered != total:
+        params = {
+            "entered": format_euro(entered),
+            "total": format_euro(total),
+            "diff": format_euro(abs(total - entered)),
+        }
+        if entered < total:
+            msg = _("The amounts add up to %(entered)s, but the total is %(total)s. "
+                    "%(diff)s is still missing.")
+        else:
+            msg = _("The amounts add up to %(entered)s, but the total is %(total)s. "
+                    "That is %(diff)s too much.")
+        raise SplitError(msg % params)
     return amounts
 
 

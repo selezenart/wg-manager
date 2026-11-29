@@ -345,10 +345,45 @@ def test_list_shows_balances(client, flat, expense):
     assert "−13.33 €" in page  # Ben's row in the balance list
 
 
-def test_german_formatting(client, flat, expense):
+def test_german_formatting_follows_user_language(client, flat, expense):
     wg, anna, _, _ = flat
+    anna.language = "de"
+    anna.save()
     client.force_login(anna)
+    # The user's saved language wins over the browser's Accept-Language.
     page = client.get(
-        reverse("expenses:list", args=[wg.pk]), HTTP_ACCEPT_LANGUAGE="de"
+        reverse("expenses:list", args=[wg.pk]), HTTP_ACCEPT_LANGUAGE="en"
     ).content.decode()
     assert "39,99 €" in page
+
+
+def test_exact_mismatch_message_in_euros(client, flat):
+    wg, anna, ben, cem = flat
+    client.force_login(anna)
+    data = post_data(
+        [anna, ben, cem], amount="30,00", split_type="exact",
+        **{f"exact_{anna.pk}": "20", f"exact_{ben.pk}": "9,99"},
+    )
+    resp = client.post(reverse("expenses:create", args=[wg.pk]), data)
+    msg = resp.context["form"].errors["split_type"][0]
+    assert msg == (
+        "The amounts add up to 29.99 €, but the total is 30.00 €. 0.01 € is still missing."
+    )
+
+
+def test_exact_too_much_message(client, flat):
+    wg, anna, ben, cem = flat
+    client.force_login(anna)
+    data = post_data(
+        [anna, ben, cem], amount="30,00", split_type="exact",
+        **{f"exact_{anna.pk}": "20", f"exact_{ben.pk}": "12"},
+    )
+    resp = client.post(reverse("expenses:create", args=[wg.pk]), data)
+    assert "2.00 € too much" in resp.context["form"].errors["split_type"][0]
+
+
+def test_detail_actions_render_side_by_side(client, flat, expense):
+    """Regression: a <form> inside <p> made the browser split Edit and Delete."""
+    client.force_login(flat[1])
+    page = client.get(expense.get_absolute_url()).content.decode()
+    assert '<div class="actions">' in page

@@ -19,7 +19,8 @@
         {% if m.pk == membership.pk %}<span class="muted">({% translate "you" %})</span>{% endif %}
       </span>
       {% if membership.is_admin and m.pk != membership.pk %}
-        <form method="post" action="{% url 'wgs:remove_member' wg.pk m.pk %}" class="inline">
+        <form method="post" action="{% url 'wgs:remove_member' wg.pk m.pk %}" class="inline"
+              onsubmit="return confirm('{% blocktranslate with name=m.user.name|escapejs %}Remove {{ name }} from this WG?{% endblocktranslate %}')">
           {% csrf_token %}
           <button type="submit" class="danger">{% translate "Remove" %}</button>
         </form>
@@ -47,7 +48,8 @@
   </div>
 {% endif %}
 
-<form method="post" action="{% url 'wgs:leave' wg.pk %}">
+<form method="post" action="{% url 'wgs:leave' wg.pk %}"
+      onsubmit="return confirm('{% translate "Leave this WG? You need a new invite link to come back." %}')">
   {% csrf_token %}
   <button type="submit" class="danger">{% translate "Leave WG" %}</button>
 </form>

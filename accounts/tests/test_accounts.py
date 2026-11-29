@@ -65,6 +65,37 @@ def test_logged_in_user_skips_signup(client, make_user):
     assert resp.status_code == 302
 
 
+def test_saved_language_is_used_after_login(client, make_user):
+    user = make_user()
+    user.language = "de"
+    user.save()
+    client.force_login(user)
+    resp = client.get(reverse("wgs:list"), HTTP_ACCEPT_LANGUAGE="en")
+    assert "Abmelden" in resp.content.decode()  # Django's own "Log out" in German
+
+
+def test_language_switch_is_saved_on_user(client, make_user):
+    user = make_user()
+    client.force_login(user)
+    resp = client.post(reverse("set_language"), {"language": "de", "next": "/wgs/"})
+    assert resp.status_code == 302
+    user.refresh_from_db()
+    assert user.language == "de"
+
+
+def test_language_switch_ignores_unknown_code(client, make_user):
+    user = make_user()
+    client.force_login(user)
+    client.post(reverse("set_language"), {"language": "xx", "next": "/wgs/"})
+    user.refresh_from_db()
+    assert user.language == "en"
+
+
+def test_anonymous_language_switch_works(client):
+    resp = client.post(reverse("set_language"), {"language": "de", "next": "/"})
+    assert resp.status_code == 302
+
+
 def test_login_with_email(client, make_user):
     make_user(email="ben@example.com", password="pw-123-abc-xyz")
     resp = client.post(

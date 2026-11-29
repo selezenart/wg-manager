@@ -2,8 +2,24 @@ from django.conf import settings
 from django.contrib.auth import login
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
+from django.views.i18n import set_language as django_set_language
 
 from .forms import SignupForm
+
+
+@require_POST
+def set_language(request):
+    """Django's language switcher, plus: remember the choice on the user."""
+    code = request.POST.get("language")
+    if (
+        request.user.is_authenticated
+        and code in dict(settings.LANGUAGES)
+        and code != request.user.language
+    ):
+        request.user.language = code
+        request.user.save(update_fields=["language"])
+    return django_set_language(request)
 
 
 def _safe_next(request):

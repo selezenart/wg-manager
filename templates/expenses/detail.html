@@ -27,14 +27,14 @@
 </div>
 
 {% if not expense.is_deleted %}
-  <p class="actions">
+  <div class="actions">
     <a class="button" href="{% url 'expenses:edit' wg.pk expense.pk %}">{% translate "Edit" %}</a>
     <form method="post" action="{% url 'expenses:delete' wg.pk expense.pk %}" class="inline"
           onsubmit="return confirm('{% translate "Delete this expense? It stays in the history." %}')">
       {% csrf_token %}
       <button type="submit" class="danger">{% translate "Delete" %}</button>
     </form>
-  </p>
+  </div>
 {% endif %}
 
 <h2>{% translate "History" %}</h2>
