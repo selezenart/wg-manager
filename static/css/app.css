@@ -32,6 +32,9 @@ a { color: var(--accent); }
 .list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
   padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .list li:last-child { border-bottom: 0; }
+/* A list that is itself a card keeps the card's inner spacing: `.list` above
+   resets padding and margin, which would put text against the border. */
+.list.card { padding: 0.25rem 1rem; margin-bottom: 1rem; }
 
 label { display: block; font-weight: 500; margin-top: 0.75rem; }
 input, select { font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; }
