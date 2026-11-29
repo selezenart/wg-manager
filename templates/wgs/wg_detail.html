@@ -7,6 +7,8 @@
 <p class="actions">
   <a class="button" href="{% url 'expenses:list' wg.pk %}">{% translate "Expenses" %}</a>
   <a class="button secondary" href="{% url 'expenses:create' wg.pk %}">{% translate "Add expense" %}</a>
+  <a class="button secondary" href="{% url 'chores:plan' wg.pk %}">{% translate "Putzplan" %}</a>
+  <a class="button secondary" href="{% url 'shopping:list' wg.pk %}">{% translate "Shopping list" %}</a>
 </p>
 
 <h2>{% translate "Flatmates" %}</h2>

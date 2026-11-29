@@ -12,4 +12,6 @@ urlpatterns = [
     path("i18n/setlang/", account_views.set_language, name="set_language"),
     path("wgs/", include("wgs.urls")),
     path("wgs/<int:pk>/expenses/", include("expenses.urls")),
+    path("wgs/<int:pk>/putzplan/", include("chores.urls")),
+    path("wgs/<int:pk>/shopping/", include("shopping.urls")),
 ]

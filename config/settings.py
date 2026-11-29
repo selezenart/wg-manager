@@ -32,6 +32,8 @@ INSTALLED_APPS = [
     "accounts",
     "wgs",
     "expenses",
+    "chores",
+    "shopping",
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Chores" %} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'chores:plan' wg.pk %}">← {% translate "Putzplan" %}</a></p>
+<h1>{% translate "Chores" %}</h1>
+
+{% if chores %}
+  <ul class="list card">
+    {% for c in chores %}
+      <li>
+        <span{% if not c.active %} class="muted"{% endif %}>
+          {{ c.name }}
+          <span class="helptext">{% if c.frequency_weeks == 1 %}{% translate "every week" %}{% else %}{% blocktranslate with n=c.frequency_weeks %}every {{ n }} weeks{% endblocktranslate %}{% endif %}{% if not c.active %} · {% translate "archived" %}{% endif %}</span>
+        </span>
+        <form method="post" action="{% url 'chores:chore_toggle' wg.pk c.pk %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="secondary">{% if c.active %}{% translate "Archive" %}{% else %}{% translate "Restore" %}{% endif %}</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<h2>{% translate "Add a chore" %}</h2>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">{% translate "Add" %}</button>
+</form>
+{% endblock %}

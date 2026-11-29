@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Putzplan" %} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ wg.get_absolute_url }}">← {{ wg.name }}</a></p>
+<h1>{% translate "Putzplan" %}</h1>
+
+<div class="week-nav">
+  <a href="?week={{ prev_week|date:'Y-m-d' }}" aria-label="{% translate 'Previous week' %}">←</a>
+  <strong>
+    {% if is_current %}{% translate "This week" %}{% else %}{{ week|date:"j M" }} – {{ week_end|date:"j M" }}{% endif %}
+  </strong>
+  <span class="muted">{{ week|date:"j M" }} – {{ week_end|date:"j M Y" }}</span>
+  {% if show_next %}<a href="?week={{ next_week|date:'Y-m-d' }}" aria-label="{% translate 'Next week' %}">→</a>{% endif %}
+</div>
+
+{% if assignments %}
+  <ul class="list card">
+    {% for a in assignments %}
+      <li class="task task-{{ a.status }}">
+        <span>
+          <strong>{{ a.chore.name }}</strong>
+          <span class="helptext">
+            {% if a.status == "done" %}✅ {% blocktranslate with name=a.done_by.name %}done by {{ name }}{% endblocktranslate %}
+            {% elif a.status == "skipped" %}⏭ {% blocktranslate with name=a.assignee.name %}skipped · {{ name }} still owes it{% endblocktranslate %}
+            {% else %}{{ a.assignee.name }}{% if a.assignee == request.user %} ({% translate "you" %}){% endif %}{% endif %}
+            {% if a.swapped_from and a.status != "skipped" %} · {% blocktranslate with name=a.swapped_from.name %}instead of {{ name }}{% endblocktranslate %}{% endif %}
+          </span>
+        </span>
+        {% if editable %}
+          <span class="actions">
+            {% if a.status == "open" %}
+              <form method="post" action="{% url 'chores:done' wg.pk a.pk %}" class="inline">{% csrf_token %}
+                <button type="submit">{% translate "Done" %}</button></form>
+              {% if a.assignee != request.user %}
+                <form method="post" action="{% url 'chores:take' wg.pk a.pk %}" class="inline">{% csrf_token %}
+                  <button type="submit" class="secondary">{% translate "I'll do it" %}</button></form>
+              {% endif %}
+              {% if a.assignee == request.user or membership.is_admin %}
+                <form method="post" action="{% url 'chores:skip' wg.pk a.pk %}" class="inline">{% csrf_token %}
+                  <button type="submit" class="link">{% translate "Skip" %}</button></form>
+              {% endif %}
+            {% else %}
+              <form method="post" action="{% url 'chores:reopen' wg.pk a.pk %}" class="inline">{% csrf_token %}
+                <button type="submit" class="link">{% translate "Undo" %}</button></form>
+            {% endif %}
+          </span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% elif not has_chores %}
+  <p class="muted">{% translate "No chores yet." %} <a href="{% url 'chores:manage' wg.pk %}">{% translate "Add kitchen, bathroom, trash…" %}</a></p>
+{% elif editable %}
+  <p class="muted">{% translate "Nothing due this week." %}</p>
+{% else %}
+  <p class="muted">{% translate "No plan was made for this week." %}</p>
+{% endif %}
+
+{% if away %}
+  <p class="muted">{% translate "Away:" %} {% for u in away %}{{ u.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+
+{% if editable %}
+  <form method="post" action="{% url 'chores:away' wg.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="week" value="{{ week|date:'Y-m-d' }}">
+    {% if i_am_away %}
+      <input type="hidden" name="away" value="0">
+      <button type="submit" class="secondary">{% translate "I'm home this week after all" %}</button>
+    {% else %}
+      <input type="hidden" name="away" value="1">
+      <button type="submit" class="secondary">{% translate "I'm away this week" %}</button>
+    {% endif %}
+  </form>
+{% endif %}
+
+<h2>{% translate "Fairness" %}</h2>
+<p class="helptext">{% translate "Everyone owes an equal share of the tasks of each week they're home. Skipped tasks stay owed; taking over someone's task counts for you." %}</p>
+<table class="table card">
+  <thead><tr><th>{% translate "Who" %}</th><th>{% translate "Tasks done" %}</th><th>{% translate "Owes" %}</th></tr></thead>
+  <tbody>
+    {% for row in fairness %}
+      <tr>
+        <td>{{ row.user.name }}</td>
+        <td>{{ row.done }}</td>
+        <td class="{% if row.owed > 0.5 %}neg{% elif row.owed < -0.5 %}pos{% endif %}">{{ row.owed }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p><a href="{% url 'chores:manage' wg.pk %}">{% translate "Manage chores" %}</a></p>
+{% endblock %}

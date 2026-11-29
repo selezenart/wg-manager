@@ -4,8 +4,9 @@ A web app for shared flats (WGs) in Germany: shared expenses settled with the
 fewest bank transfers, a fair rotating Putzplan, and a shared shopping list.
 Built with Django.
 
-> Status: week 3 of 6. Accounts, WGs, invite links, expenses, balances,
-> settle-up and monthly costs work. Putzplan, shopping list and the REST API come next.
+> Status: week 4 of 6. Accounts, WGs, invite links, expenses, balances,
+> settle-up, monthly costs, the Putzplan and the shopping list work.
+> The REST API, reminders and German translation come next.
 
 ## Run it
 
@@ -107,3 +108,31 @@ python manage.py shell -c "from expenses.services import run_recurring_expenses;
 ```
 
 For a local demo WG with three flatmates: `python manage.py seed_demo` (DEBUG only).
+
+## Putzplan: a fair rotation
+
+`chores/rotation.py` tracks fairness as a **debt in tasks** per person. Each
+week, everyone who is home owes an equal share of that week's tasks
+(tasks ÷ people home); each task someone does lowers their debt by one. Exact
+fractions, no rounding. That one rule covers the awkward cases:
+
+- **Skipped** tasks stay owed by the person they were planned for, so they
+  come round to them first next time.
+- **Swaps**: whoever does the task gets the credit.
+- **Away** weeks add nothing: mark yourself away and your open tasks move to
+  the people at home, picked by the same rule.
+- **New flatmates** start at zero instead of owing weeks before they moved in.
+
+Planning a week happens in two steps so fairness and variety don't fight:
+first decide *who* works (one slot per chore, highest debt first, one task each
+before anyone gets a second), then *which* chore each does (the arrangement
+where people get the chores they did longest ago, found by trying all of
+them). Property tests check that with everyone home nobody is ever more than
+one task ahead, that random absences keep debts within two tasks, and that
+every skipped task is accounted for. Weeks are planned the first time
+someone opens them; a unique constraint stops double-booking.
+
+## Shopping list
+
+Add items, tick them off in the shop, then turn the ticked items into one
+expense (paid by you, split equally) by typing the total from the receipt.

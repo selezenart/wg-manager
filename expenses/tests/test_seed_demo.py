@@ -22,3 +22,5 @@ def test_seed_demo_creates_balanced_wg_once(settings):
     assert wg.memberships.active().count() == 3
     assert wg.expenses.count() == 4
     assert sum(balance_map(wg).values()) == 0
+    assert wg.chores.count() == 4
+    assert wg.shopping_items.count() == 4

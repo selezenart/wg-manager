@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n money %}
+{% block title %}{% translate "Shopping list" %} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ wg.get_absolute_url }}">← {{ wg.name }}</a></p>
+<h1>{% translate "Shopping list" %}</h1>
+
+<form method="post" action="{% url 'shopping:add' wg.pk %}" class="card add-item">
+  {% csrf_token %}
+  {{ item_form.name }} {{ item_form.quantity }}
+  <button type="submit">{% translate "Add" %}</button>
+</form>
+
+{% if open_items %}
+  <ul class="list card">
+    {% for item in open_items %}
+      <li>
+        <form method="post" action="{% url 'shopping:toggle' wg.pk item.pk %}" class="inline tick">
+          {% csrf_token %}
+          <button type="submit" class="tickbox" aria-label="{% blocktranslate with n=item.name %}Mark {{ n }} as bought{% endblocktranslate %}"></button>
+          <span>{{ item.name }}{% if item.quantity %} <span class="muted">· {{ item.quantity }}</span>{% endif %}
+            <span class="helptext">{% blocktranslate with name=item.added_by.name %}added by {{ name }}{% endblocktranslate %}</span></span>
+        </form>
+        <form method="post" action="{% url 'shopping:delete' wg.pk item.pk %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="link" aria-label="{% translate 'Remove' %}">✕</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">{% translate "Nothing to buy. 🛒" %}</p>
+{% endif %}
+
+{% if bought_items %}
+  <h2>{% translate "In the basket" %}</h2>
+  <form method="post" action="{% url 'shopping:checkout' wg.pk %}" class="card">
+    {% csrf_token %}
+    <ul class="list">
+      {% for item in bought_items %}
+        <li>
+          <label class="inline-check">
+            <input type="checkbox" name="items" value="{{ item.pk }}" checked>
+            <s>{{ item.name }}</s>{% if item.quantity %} <span class="muted">· {{ item.quantity }}</span>{% endif %}
+            <span class="helptext">{% blocktranslate with name=item.bought_by.name %}bought by {{ name }}{% endblocktranslate %}</span>
+          </label>
+          <button type="submit" class="link" formaction="{% url 'shopping:toggle' wg.pk item.pk %}" formnovalidate>{% translate "Put back" %}</button>
+        </li>
+      {% endfor %}
+    </ul>
+    <p>{{ checkout_form.amount.label_tag }} {{ checkout_form.amount }}</p>
+    <p class="helptext">{% translate "Creates one expense paid by you and split equally between everyone in the WG." %}</p>
+    <button type="submit">{% translate "Add as expense" %}</button>
+  </form>
+{% endif %}
+
+{% if billed_items %}
+  <h2>{% translate "Already billed" %}</h2>
+  <ul class="list card">
+    {% for item in billed_items %}
+      <li>
+        <span class="muted">{{ item.name }}</span>
+        <a href="{{ item.expense.get_absolute_url }}" class="helptext">{{ item.expense.amount_cents|euro }} · {{ item.expense.date|date:"j M" }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}
