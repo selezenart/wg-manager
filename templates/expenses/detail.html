@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n money %}
+{% block title %}{{ expense.description }} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'expenses:list' wg.pk %}">← {% translate "Expenses" %}</a></p>
+<h1>{{ expense.description }}</h1>
+
+{% if expense.is_deleted %}
+  <p class="flash flash-error">{% blocktranslate with name=expense.deleted_by.name date=expense.deleted_at|date:"j M Y, H:i" %}Deleted by {{ name }} on {{ date }}. It no longer counts towards balances.{% endblocktranslate %}</p>
+{% endif %}
+
+<div class="card">
+  <p><strong class="amount-lg">{{ expense.amount_cents|euro }}</strong></p>
+  <p class="muted">
+    {{ expense.date|date:"j F Y" }} ·
+    {% blocktranslate with name=expense.payer.name %}paid by {{ name }}{% endblocktranslate %} ·
+    {{ expense.get_split_type_display }}
+  </p>
+  <ul class="list">
+    {% for s in shares %}
+      <li><span>{{ s.user.name }}{% if s.weight %} <span class="muted">× {{ s.weight }}</span>{% endif %}</span><span class="amount">{{ s.amount_cents|euro }}</span></li>
+    {% endfor %}
+  </ul>
+  {% if expense.receipt %}
+    <p><a href="{% url 'expenses:receipt' wg.pk expense.pk %}" target="_blank">🧾 {% translate "View receipt" %}</a></p>
+  {% endif %}
+</div>
+
+{% if not expense.is_deleted %}
+  <p class="actions">
+    <a class="button" href="{% url 'expenses:edit' wg.pk expense.pk %}">{% translate "Edit" %}</a>
+    <form method="post" action="{% url 'expenses:delete' wg.pk expense.pk %}" class="inline"
+          onsubmit="return confirm('{% translate "Delete this expense? It stays in the history." %}')">
+      {% csrf_token %}
+      <button type="submit" class="danger">{% translate "Delete" %}</button>
+    </form>
+  </p>
+{% endif %}
+
+<h2>{% translate "History" %}</h2>
+<ul class="list card">
+  {% for item in history %}
+    {% with rev=item.revision %}
+      <li class="history">
+        <div>
+          <strong>{{ rev.actor.name|default:_("Someone") }}</strong> {{ rev.get_action_display }}
+          <span class="muted">· {{ rev.created_at|date:"j M Y, H:i" }}</span>
+          {% if item.changes %}
+            <ul class="changes">
+              {% for label, old, new in item.changes %}
+                <li>{{ label }}: <s>{{ old }}</s> → {{ new }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </li>
+    {% endwith %}
+  {% endfor %}
+</ul>
+{% endblock %}

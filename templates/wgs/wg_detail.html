@@ -4,6 +4,11 @@
 {% block content %}
 <h1>{{ wg.name }}</h1>
 
+<p class="actions">
+  <a class="button" href="{% url 'expenses:list' wg.pk %}">{% translate "Expenses" %}</a>
+  <a class="button secondary" href="{% url 'expenses:create' wg.pk %}">{% translate "Add expense" %}</a>
+</p>
+
 <h2>{% translate "Flatmates" %}</h2>
 <ul class="list card">
   {% for m in members %}

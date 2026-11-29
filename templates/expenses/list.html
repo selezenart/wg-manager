@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n money %}
+{% block title %}{% translate "Expenses" %} · {{ wg.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ wg.get_absolute_url }}">← {{ wg.name }}</a></p>
+<h1>{% translate "Expenses" %}</h1>
+
+<p>
+  {% if my_balance > 0 %}{% blocktranslate with a=my_balance|euro_abs %}You get back {{ a }}.{% endblocktranslate %}
+  {% elif my_balance < 0 %}{% blocktranslate with a=my_balance|euro_abs %}You owe {{ a }}.{% endblocktranslate %}
+  {% else %}{% translate "You are settled up." %}{% endif %}
+</p>
+<p><a class="button" href="{% url 'expenses:create' wg.pk %}">{% translate "Add expense" %}</a></p>
+
+<h2>{% translate "Balances" %}</h2>
+<ul class="list card">
+  {% for b in balances %}
+    <li>
+      <span>{{ b.user.name }}{% if not b.is_member %} <span class="muted">({% translate "moved out" %})</span>{% endif %}</span>
+      <span class="amount {% if b.cents > 0 %}pos{% elif b.cents < 0 %}neg{% endif %}">{{ b.cents|euro }}</span>
+    </li>
+  {% endfor %}
+</ul>
+
+<h2>{% translate "Recent" %}</h2>
+{% if expenses %}
+  <ul class="list card">
+    {% for e in expenses %}
+      <li>
+        <span>
+          <a href="{{ e.get_absolute_url }}">{{ e.description }}</a>
+          <span class="helptext">{{ e.date|date:"j M" }} · {% blocktranslate with name=e.payer.name %}paid by {{ name }}{% endblocktranslate %}{% if e.receipt %} · 🧾{% endif %}</span>
+        </span>
+        <span class="amount">{{ e.amount_cents|euro }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">{% translate "No expenses yet." %}</p>
+{% endif %}
+{% endblock %}

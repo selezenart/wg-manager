@@ -52,4 +52,26 @@ button.link { background: none; border: 0; color: var(--accent); padding: 0; tex
 
 .flash { padding: 0.6rem 0.8rem; border-radius: 6px; background: #e8f2ec; }
 .flash-error { background: #f6e4e1; }
+a.button.secondary { background: #fff; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+.amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.amount.pos { color: var(--accent); }
+.amount.neg { color: var(--danger); }
+.amount-lg { font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+
+fieldset.split { border: 1px solid var(--line); border-radius: 6px; margin: 1rem 0; padding: 0.5rem 0.75rem; }
+fieldset.split > div { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+fieldset.split > div label { display: inline-flex; gap: 0.35rem; font-weight: 400; margin: 0; }
+.split-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+.split-table th { text-align: left; font-weight: 500; color: var(--muted); font-size: 0.85rem; }
+.split-table td { padding: 0.3rem 0.25rem; vertical-align: middle; }
+.split-table input[type=number], .split-table input[type=text] { width: 6.5rem; }
+.split-table label { margin: 0; font-weight: 400; }
+.inline-check { display: inline-flex; gap: 0.35rem; font-weight: 400; }
+
+.history { display: block; }
+.changes { margin: 0.25rem 0 0; padding-left: 1rem; font-size: 0.9rem; color: var(--muted); }
+.changes li { display: list-item; border: 0; padding: 0.1rem 0; }
+
 .badge { font-size: 0.75rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #e8f2ec; color: var(--accent); }
