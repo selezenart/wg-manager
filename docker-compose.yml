@@ -45,7 +45,7 @@ services:
       ALLOWED_HOSTS: localhost,127.0.0.1
       RUN_MIGRATIONS: "1"
     ports:
-      - "8000:8000"
+      - "${WEB_PORT:-8000}:8000"  # WEB_PORT=8001 docker compose up, if 8000 is taken
 
   worker:
     <<: *app

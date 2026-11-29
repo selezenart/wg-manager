@@ -16,7 +16,8 @@ cp .env.example .env   # then set SECRET_KEY
 docker compose up --build
 ```
 
-Open http://localhost:8000. Create an admin with
+Open http://localhost:8000 (if that port is taken, start with
+`WEB_PORT=8001 docker compose up` and use 8001). Create an admin with
 `docker compose exec web python manage.py createsuperuser`.
 
 Without Docker (SQLite):
