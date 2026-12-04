@@ -57,12 +57,21 @@ python manage.py runserver
 
 ## Deploy
 
-A small VPS (2 vCPU, 4 GB, a few euros a month) runs the whole stack with
-`docker-compose.prod.yml`: Caddy with automatic HTTPS, gunicorn, a Celery
-worker and beat, PostgreSQL and Redis. [`deploy/DEPLOY.md`](deploy/DEPLOY.md)
-walks through it step by step; `deploy/deploy.sh` updates the app and
-`deploy/backup.sh` backs up the database and receipts every night (restoring
-is tested). `/healthz` reports whether the app and database are up.
+**Vercel** (how it runs now): Django runs as a Vercel Python function in
+Frankfurt, PostgreSQL is Neon (Vercel Marketplace), receipts live in a
+private Vercel Blob store, and Vercel Schedules calls the scheduled jobs
+(`vercel.json`). Every push to `main` deploys; production builds run the
+migrations over Neon's direct connection. Details and setup steps:
+[`deploy/DEPLOY.md`](deploy/DEPLOY.md).
+
+**Own server** (alternative): `docker-compose.prod.yml` runs the same app
+with Caddy (automatic HTTPS), gunicorn, a Celery worker and beat,
+PostgreSQL and Redis on one small VPS, with `deploy/deploy.sh` and a tested
+nightly `deploy/backup.sh`.
+
+Both share one implementation of the scheduled jobs: Vercel Schedules POSTs
+to `/internal/jobs/<name>/` with a secret, Celery beat calls the same
+functions in Docker. `/healthz` reports whether the app and database are up.
 
 ## Tests
 
@@ -125,9 +134,8 @@ involved or a WG admin.
 
 ## Monthly costs and background jobs
 
-Internet, Rundfunkbeitrag and the like are `RecurringExpense`s. Celery beat
-runs `expenses.tasks.create_recurring_expenses` every morning; a Celery worker
-picks it up through Redis. The job is idempotent: a unique constraint on
+Internet, Rundfunkbeitrag and the like are `RecurringExpense`s. A job runs
+every morning (Vercel Schedules on Vercel, Celery beat in Docker). The job is idempotent: a unique constraint on
 (recurring cost, month) means running it twice, or two runs at once, still
 creates one expense per month. If the server was down on the due day, the
 next run that month catches up. Day 31 falls on the last day of shorter
@@ -194,7 +202,7 @@ pages, so the rules and the expense history are identical.
 
 ## Reminders
 
-Celery beat sends two e-mails, each in the recipient's language:
+Two scheduled e-mails, each in the recipient's language:
 
 - **Monday 08:00:** your Putzplan tasks for the week (not if you're away).
 - **Daily 18:00:** if you've owed money for over 14 days and haven't paid
