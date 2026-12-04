@@ -1,5 +1,21 @@
-# Dependencies live in requirements.txt (also used by Docker and CI); the
-# Python version is in .python-version.
+[project]
+name = "wg-manager"
+version = "1.0.0"
+description = "Shared expenses, Putzplan and shopping list for German WGs."
+requires-python = ">=3.13"
+# Vercel installs from here. Docker and CI use requirements.txt; a test
+# (config/tests/test_dependencies.py) keeps the two lists identical.
+dependencies = [
+    "Django>=5.2,<6",
+    "django-environ>=0.14",
+    "psycopg[binary]>=3.2",
+    "gunicorn>=23",
+    "whitenoise>=6.9",
+    "celery[redis]>=5.4",
+    "djangorestframework>=3.15",
+    "drf-spectacular>=0.28",
+    "vercel-blob>=0.6",
+]
 
 [tool.vercel.scripts]
 # Runs on Vercel after dependencies are installed: migrations (production only).
