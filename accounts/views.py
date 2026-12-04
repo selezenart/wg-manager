@@ -45,3 +45,21 @@ def signup(request):
     return render(
         request, "registration/signup.html", {"form": form, "next": _safe_next(request)}
     )
+
+
+# --- GDPR (week 6 contract; built in Track B) -----------------------------------
+
+
+def privacy(request):
+    """Public privacy page (no login needed)."""
+    raise NotImplementedError
+
+
+def export_data(request):
+    """Logged-in user downloads their own data as JSON."""
+    raise NotImplementedError
+
+
+def delete_account(request):
+    """Logged-in user deletes their account (GET confirms, POST deletes)."""
+    raise NotImplementedError

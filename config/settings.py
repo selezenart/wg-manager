@@ -122,6 +122,8 @@ CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_ALWAYS_EAGER = env.bool("CELERY_TASK_ALWAYS_EAGER", default=False)
 
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="WG Manager <noreply@localhost>")
+# Shown on the privacy page as the contact for data requests.
+PRIVACY_CONTACT_EMAIL = env("PRIVACY_CONTACT_EMAIL", default="privacy@example.com")
 # Used in reminder e-mails to link back to the app.
 SITE_URL = env("SITE_URL", default="http://localhost:8000")
 

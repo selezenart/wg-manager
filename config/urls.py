@@ -5,11 +5,16 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.authtoken.views import obtain_auth_token
 
 from accounts import views as account_views
+from config.health import healthz
 
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="wgs:list", permanent=False)),
     path("admin/", admin.site.urls),
+    path("healthz", healthz, name="healthz"),
+    path("privacy/", account_views.privacy, name="privacy"),
     path("accounts/signup/", account_views.signup, name="signup"),
+    path("accounts/export/", account_views.export_data, name="account_export"),
+    path("accounts/delete/", account_views.delete_account, name="account_delete"),
     path("accounts/", include("django.contrib.auth.urls")),
     path("i18n/setlang/", account_views.set_language, name="set_language"),
     path("wgs/", include("wgs.urls")),
