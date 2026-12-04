@@ -4,6 +4,7 @@ import re
 from decimal import Decimal, InvalidOperation
 
 from django.utils.formats import number_format
+from django.utils.translation import gettext as _
 
 _ALLOWED = re.compile(r"^\d+([.,]\d{1,2})?$")
 
@@ -21,14 +22,14 @@ def parse_euro(text):
         else:
             s = s.replace(",", "")
     if not _ALLOWED.match(s):
-        raise ValueError("Enter an amount like 12,50")
+        raise ValueError(_("Enter an amount like 12,50"))
     try:
         value = Decimal(s.replace(",", "."))
     except InvalidOperation as exc:  # pragma: no cover - regex already guards this
-        raise ValueError("Enter an amount like 12,50") from exc
+        raise ValueError(_("Enter an amount like 12,50")) from exc
     cents = int(value * 100)
     if cents <= 0:
-        raise ValueError("The amount must be more than 0")
+        raise ValueError(_("The amount must be more than 0"))
     return cents
 
 

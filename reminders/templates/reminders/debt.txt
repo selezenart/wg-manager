@@ -1,0 +1,9 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.name wg_name=wg.name %}Hi {{ name }},
+
+you still owe money in {{ wg_name }}: {{ amount }}.{% endblocktranslate %}
+{% if transfers %}
+{% translate "Suggested transfers:" %}{% for t in transfers %}
+- {% blocktranslate with to=t.to_user.name cents=t.amount %}{{ cents }} to {{ to }}{% endblocktranslate %}{% endfor %}
+{% endif %}
+{% translate "Settle up:" %} {{ url }}
+{% endautoescape %}

@@ -1,0 +1,806 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 10:55+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "email address"
+msgstr "E-Mail-Adresse"
+
+msgid "name"
+msgstr "Name"
+
+msgid "language"
+msgstr "Sprache"
+
+msgid "How often"
+msgstr "Wie oft"
+
+msgid "Every week"
+msgstr "Jede Woche"
+
+msgid "Every 2 weeks"
+msgstr "Alle 2 Wochen"
+
+msgid "Every 3 weeks"
+msgstr "Alle 3 Wochen"
+
+msgid "Every 4 weeks"
+msgstr "Alle 4 Wochen"
+
+msgid "e.g. Bathroom"
+msgstr "z. B. Bad"
+
+msgid "every … weeks"
+msgstr "alle … Wochen"
+
+msgid "open"
+msgstr "offen"
+
+msgid "done"
+msgstr "erledigt"
+
+msgid "skipped"
+msgstr "ausgelassen"
+
+msgid "Only WG members can change the Putzplan."
+msgstr "Nur WG-Mitglieder können den Putzplan ändern."
+
+msgid "Only open tasks can be taken over."
+msgstr "Nur offene Aufgaben können übernommen werden."
+
+msgid "Only the person it's planned for or an admin can skip it."
+msgstr "Nur die eingeteilte Person oder ein Admin kann sie auslassen."
+
+msgid "Only open tasks can be skipped."
+msgstr "Nur offene Aufgaben können ausgelassen werden."
+
+msgid "Only the person involved or an admin can undo this."
+msgstr "Nur die beteiligte Person oder ein Admin kann das rückgängig machen."
+
+msgid "You can't change past weeks."
+msgstr "Vergangene Wochen kannst du nicht ändern."
+
+msgid "Past weeks can't be changed."
+msgstr "Vergangene Wochen können nicht geändert werden."
+
+msgid "Nice, marked as done."
+msgstr "Super, als erledigt markiert."
+
+msgid "It's yours now."
+msgstr "Die Aufgabe gehört jetzt dir."
+
+msgid "Skipped. It stays on the list for next time."
+msgstr "Ausgelassen. Sie bleibt für das nächste Mal auf der Liste."
+
+msgid "Back to open."
+msgstr "Wieder offen."
+
+msgid "Marked as away. Your tasks went to the others."
+msgstr "Als abwesend markiert. Deine Aufgaben gehen an die anderen."
+
+msgid "Welcome back."
+msgstr "Willkommen zurück."
+
+msgid "Chore added. It's in the plan from this week."
+msgstr "Aufgabe hinzugefügt. Sie steht ab dieser Woche im Plan."
+
+msgid "What for?"
+msgstr "Wofür?"
+
+msgid "e.g. Rewe groceries"
+msgstr "z. B. Einkauf bei Rewe"
+
+msgid "Amount (€)"
+msgstr "Betrag (€)"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Paid by"
+msgstr "Bezahlt von"
+
+msgid "Split"
+msgstr "Aufteilung"
+
+msgid "Receipt photo"
+msgstr "Foto vom Kassenbon"
+
+msgid "Remove current receipt"
+msgstr "Aktuellen Kassenbon entfernen"
+
+msgid "Day of the month"
+msgstr "Tag im Monat"
+
+msgid "Day 31 falls on the last day of shorter months."
+msgstr "Tag 31 fällt in kürzeren Monaten auf den letzten Tag."
+
+msgid "e.g. Internet"
+msgstr "z. B. Internet"
+
+msgid "From"
+msgstr "Von"
+
+msgid "To"
+msgstr "An"
+
+msgid "A payment needs two different people."
+msgstr "Eine Zahlung braucht zwei verschiedene Personen."
+
+msgid "Receipts can be at most 5 MB."
+msgstr "Kassenbons dürfen höchstens 5 MB groß sein."
+
+msgid "Equally"
+msgstr "Gleichmäßig"
+
+msgid "By shares"
+msgstr "Nach Anteilen"
+
+msgid "Exact amounts"
+msgstr "Genaue Beträge"
+
+msgid "description"
+msgstr "Beschreibung"
+
+msgid "date"
+msgstr "Datum"
+
+msgid "receipt"
+msgstr "Kassenbon"
+
+msgid "created"
+msgstr "hat erstellt"
+
+msgid "edited"
+msgstr "hat bearbeitet"
+
+msgid "deleted"
+msgstr "hat gelöscht"
+
+msgid "day of month"
+msgstr "Tag im Monat"
+
+msgid "Days after the end of a short month fall on its last day."
+msgstr "Tage nach dem Ende eines kurzen Monats fallen auf seinen letzten Tag."
+
+msgid "Enter an amount like 12,50"
+msgstr "Gib einen Betrag wie 12,50 ein"
+
+msgid "The amount must be more than 0"
+msgstr "Der Betrag muss größer als 0 sein"
+
+msgid "Only WG members can change expenses."
+msgstr "Nur WG-Mitglieder können Ausgaben ändern."
+
+msgid "Everyone in an expense must be a member of the WG."
+msgstr "Alle in einer Ausgabe müssen Mitglied der WG sein."
+
+msgid "This expense was deleted."
+msgstr "Diese Ausgabe wurde gelöscht."
+
+msgid "Only WG members can record payments."
+msgstr "Nur WG-Mitglieder können Zahlungen eintragen."
+
+msgid ""
+"Only the two people involved or a WG admin can record or undo this payment."
+msgstr ""
+"Nur die beiden Beteiligten oder ein WG-Admin können diese Zahlung eintragen "
+"oder rückgängig machen."
+
+msgid "The amount must be more than 0."
+msgstr "Der Betrag muss größer als 0 sein."
+
+msgid "Both people must belong to this WG."
+msgstr "Beide Personen müssen zu dieser WG gehören."
+
+msgid "Someone in this split moved out. Edit the amounts to continue."
+msgstr ""
+"Jemand in dieser Aufteilung ist ausgezogen. Passe die Beträge an, um "
+"weiterzumachen."
+
+msgid "The payer moved out. Choose a new payer to continue."
+msgstr ""
+"Die zahlende Person ist ausgezogen. Wähle jemand anderen, um weiterzumachen."
+
+msgid "The total must be more than 0."
+msgstr "Der Gesamtbetrag muss größer als 0 sein."
+
+msgid "Shares cannot be negative."
+msgstr "Anteile können nicht negativ sein."
+
+msgid "Choose at least one person to share this."
+msgstr "Wähle mindestens eine Person zum Aufteilen."
+
+msgid "Amounts cannot be negative."
+msgstr "Beträge können nicht negativ sein."
+
+#, python-format
+msgid ""
+"The amounts add up to %(entered)s, but the total is %(total)s. %(diff)s is "
+"still missing."
+msgstr ""
+"Die Beträge ergeben %(entered)s, der Gesamtbetrag ist aber %(total)s. Es "
+"fehlen noch %(diff)s."
+
+#, python-format
+msgid ""
+"The amounts add up to %(entered)s, but the total is %(total)s. That is "
+"%(diff)s too much."
+msgstr ""
+"Die Beträge ergeben %(entered)s, der Gesamtbetrag ist aber %(total)s. Das "
+"sind %(diff)s zu viel."
+
+#, python-format
+msgid "Added “%(d)s” (%(a)s)."
+msgstr "„%(d)s“ hinzugefügt (%(a)s)."
+
+msgid "Expense updated."
+msgstr "Ausgabe aktualisiert."
+
+#, python-format
+msgid "Deleted “%(d)s”."
+msgstr "„%(d)s“ gelöscht."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Amount"
+msgstr "Betrag"
+
+msgid "Receipt"
+msgstr "Kassenbon"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "no"
+msgstr "nein"
+
+#, python-format
+msgid "Recorded: %(f)s paid %(t)s %(a)s."
+msgstr "Eingetragen: %(f)s hat %(t)s %(a)s gezahlt."
+
+msgid "Payment undone."
+msgstr "Zahlung rückgängig gemacht."
+
+msgid "Monthly cost saved."
+msgstr "Monatliche Kosten gespeichert."
+
+msgid "Monthly cost updated."
+msgstr "Monatliche Kosten aktualisiert."
+
+#, python-format
+msgid "Putzplan this week in %(wg)s"
+msgstr "Putzplan diese Woche in %(wg)s"
+
+#, python-format
+msgid "You still owe money in %(wg)s"
+msgstr "Du schuldest noch Geld in %(wg)s"
+
+#, python-format
+msgid ""
+"Hi %(name)s,\n"
+"\n"
+"you still owe money in %(wg_name)s: %(amount)s."
+msgstr ""
+"Hallo %(name)s,\n"
+"\n"
+"du schuldest in %(wg_name)s noch %(amount)s."
+
+msgid "Suggested transfers:"
+msgstr "Vorgeschlagene Überweisungen:"
+
+#, python-format
+msgid "%(cents)s to %(to)s"
+msgstr "%(cents)s an %(to)s"
+
+msgid "Settle up:"
+msgstr "Abrechnen"
+
+#, python-format
+msgid ""
+"Hi %(name)s,\n"
+"\n"
+"these are your tasks in %(wg_name)s this week:"
+msgstr ""
+"Hallo %(name)s,\n"
+"\n"
+"das sind diese Woche deine Aufgaben in %(wg_name)s:"
+
+msgid "Open the Putzplan:"
+msgstr "Putzplan"
+
+msgid "Item"
+msgstr "Artikel"
+
+msgid "e.g. Hafermilch"
+msgstr "z. B. Hafermilch"
+
+msgid "How much"
+msgstr "Wie viel"
+
+msgid "e.g. 2 l"
+msgstr "z. B. 2 l"
+
+msgid "Total on the receipt (€)"
+msgstr "Summe auf dem Kassenbon (€)"
+
+msgid "item"
+msgstr "Artikel"
+
+msgid "how much"
+msgstr "wie viel"
+
+msgid "Only WG members can change the shopping list."
+msgstr "Nur WG-Mitglieder können die Einkaufsliste ändern."
+
+msgid "What should we buy?"
+msgstr "Was sollen wir kaufen?"
+
+msgid "This item is already part of an expense."
+msgstr "Dieser Artikel gehört schon zu einer Ausgabe."
+
+#, python-format
+msgid "Shopping: %(items)s"
+msgstr "Einkauf: %(items)s"
+
+msgid "Choose bought items that aren't billed yet."
+msgstr "Wähle gekaufte Artikel, die noch nicht abgerechnet sind."
+
+msgid "Write what to buy."
+msgstr "Schreib, was gekauft werden soll."
+
+#, python-format
+msgid "Added as an expense: %(a)s, split between everyone."
+msgstr "Als Ausgabe eingetragen: %(a)s, auf alle aufgeteilt."
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Sign up"
+msgstr "Registrieren"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Chores"
+msgstr "Aufgaben"
+
+msgid "Putzplan"
+msgstr "Putzplan"
+
+msgid "every week"
+msgstr "jede Woche"
+
+#, python-format
+msgid "every %(n)s weeks"
+msgstr "alle %(n)s Wochen"
+
+msgid "archived"
+msgstr "archiviert"
+
+msgid "Archive"
+msgstr "Archivieren"
+
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+msgid "Add a chore"
+msgstr "Aufgabe hinzufügen"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Previous week"
+msgstr "Vorherige Woche"
+
+msgid "This week"
+msgstr "Diese Woche"
+
+msgid "Next week"
+msgstr "Nächste Woche"
+
+#, python-format
+msgid "done by %(name)s"
+msgstr "erledigt von %(name)s"
+
+#, python-format
+msgid "skipped · %(name)s still owes it"
+msgstr "ausgelassen · %(name)s schuldet sie noch"
+
+msgid "you"
+msgstr "du"
+
+#, python-format
+msgid "instead of %(name)s"
+msgstr "statt %(name)s"
+
+msgid "Done"
+msgstr "Erledigt"
+
+msgid "I'll do it"
+msgstr "Mach ich"
+
+msgid "Skip"
+msgstr "Auslassen"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "No chores yet."
+msgstr "Noch keine Aufgaben."
+
+msgid "Add kitchen, bathroom, trash…"
+msgstr "Küche, Bad, Müll hinzufügen…"
+
+msgid "Nothing due this week."
+msgstr "Diese Woche ist nichts fällig."
+
+msgid "No plan was made for this week."
+msgstr "Für diese Woche gab es keinen Plan."
+
+msgid "Away:"
+msgstr "Abwesend:"
+
+msgid "I'm home this week after all"
+msgstr "Ich bin diese Woche doch da"
+
+msgid "I'm away this week"
+msgstr "Ich bin diese Woche weg"
+
+msgid "Fairness"
+msgstr "Fairness"
+
+msgid ""
+"Everyone owes an equal share of the tasks of each week they're home. Skipped"
+" tasks stay owed; taking over someone's task counts for you."
+msgstr ""
+"Alle schulden einen gleichen Teil der Aufgaben jeder Woche, in der sie da "
+"sind. Ausgelassene Aufgaben bleiben offen; wer eine Aufgabe übernimmt, "
+"bekommt sie angerechnet."
+
+msgid "Who"
+msgstr "Wer"
+
+msgid "Tasks done"
+msgstr "Erledigt"
+
+msgid "Owes"
+msgstr "Schuldet"
+
+msgid "Manage chores"
+msgstr "Aufgaben verwalten"
+
+msgid "In"
+msgstr "Dabei"
+
+msgid "Shares"
+msgstr "Anteile"
+
+msgid "Expenses"
+msgstr "Ausgaben"
+
+#, python-format
+msgid "Deleted by %(name)s on %(date)s. It no longer counts towards balances."
+msgstr ""
+"Gelöscht von %(name)s am %(date)s. Sie zählt nicht mehr zu den Salden."
+
+#, python-format
+msgid "paid by %(name)s"
+msgstr "bezahlt von %(name)s"
+
+msgid "View receipt"
+msgstr "Kassenbon ansehen"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Delete this expense? It stays in the history."
+msgstr "Diese Ausgabe löschen? Sie bleibt im Verlauf."
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "History"
+msgstr "Verlauf"
+
+msgid "Someone"
+msgstr "Jemand"
+
+msgid "Edit expense"
+msgstr "Ausgabe bearbeiten"
+
+msgid "Add expense"
+msgstr "Ausgabe eintragen"
+
+msgid "Current receipt"
+msgstr "Aktueller Kassenbon"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Save and add another"
+msgstr "Speichern und weitere eintragen"
+
+#, python-format
+msgid "You get back %(a)s."
+msgstr "Du bekommst %(a)s zurück."
+
+#, python-format
+msgid "You owe %(a)s."
+msgstr "Du schuldest %(a)s."
+
+msgid "You are settled up."
+msgstr "Du bist quitt."
+
+msgid "Settle up"
+msgstr "Abrechnen"
+
+msgid "Monthly costs"
+msgstr "Monatliche Kosten"
+
+msgid "Balances"
+msgstr "Salden"
+
+msgid "moved out"
+msgstr "ausgezogen"
+
+msgid "Recent"
+msgstr "Zuletzt"
+
+msgid "No expenses yet."
+msgstr "Noch keine Ausgaben."
+
+msgid "Monthly cost"
+msgstr "Monatliche Kosten"
+
+msgid "Edit monthly cost"
+msgstr "Monatliche Kosten bearbeiten"
+
+msgid "Add monthly cost"
+msgstr "Monatliche Kosten hinzufügen"
+
+msgid ""
+"Internet, Rundfunkbeitrag, electricity: added as an expense automatically "
+"every month."
+msgstr ""
+"Internet, Rundfunkbeitrag, Strom: jeden Monat automatisch als Ausgabe "
+"eingetragen."
+
+#, python-format
+msgid "every month on day %(day)s · paid by %(name)s"
+msgstr "jeden Monat am %(day)s. · bezahlt von %(name)s"
+
+msgid "paused"
+msgstr "pausiert"
+
+msgid "Pause"
+msgstr "Pausieren"
+
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgid "No monthly costs yet."
+msgstr "Noch keine monatlichen Kosten."
+
+#, python-format
+msgid "One transfer clears every debt:"
+msgid_plural "These %(n)s transfers clear every debt:"
+msgstr[0] "Eine Überweisung gleicht alle Schulden aus:"
+msgstr[1] "Diese %(n)s Überweisungen gleichen alle Schulden aus:"
+
+msgid "Mark as paid"
+msgstr "Als bezahlt markieren"
+
+#, python-format
+msgid "%(a)s or %(b)s can mark this"
+msgstr "%(a)s oder %(b)s können das markieren"
+
+msgid "Everyone is settled up. 🎉"
+msgstr "Alle sind quitt. 🎉"
+
+msgid "Record a different payment"
+msgstr "Andere Zahlung eintragen"
+
+msgid "Record payment"
+msgstr "Zahlung eintragen"
+
+msgid "Recorded payments"
+msgstr "Eingetragene Zahlungen"
+
+#, python-format
+msgid "recorded by %(name)s"
+msgstr "eingetragen von %(name)s"
+
+#, python-format
+msgid "undone by %(name)s"
+msgstr "rückgängig gemacht von %(name)s"
+
+msgid "Undo this payment? Balances go back to before it."
+msgstr ""
+"Diese Zahlung rückgängig machen? Die Salden gehen auf den Stand davor "
+"zurück."
+
+msgid "No payments recorded yet."
+msgstr "Noch keine Zahlungen eingetragen."
+
+msgid "New here?"
+msgstr "Neu hier?"
+
+msgid "Create an account"
+msgstr "Konto erstellen"
+
+msgid "Already have an account?"
+msgstr "Schon ein Konto?"
+
+msgid "Shopping list"
+msgstr "Einkaufsliste"
+
+#, python-format
+msgid "Mark %(n)s as bought"
+msgstr "%(n)s als gekauft markieren"
+
+#, python-format
+msgid "added by %(name)s"
+msgstr "hinzugefügt von %(name)s"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Nothing to buy. 🛒"
+msgstr "Nichts zu kaufen. 🛒"
+
+msgid "In the basket"
+msgstr "Im Einkaufskorb"
+
+#, python-format
+msgid "bought by %(name)s"
+msgstr "gekauft von %(name)s"
+
+msgid "Put back"
+msgstr "Zurücklegen"
+
+msgid ""
+"Creates one expense paid by you and split equally between everyone in the "
+"WG."
+msgstr ""
+"Erstellt eine Ausgabe, die du bezahlt hast, gleichmäßig aufgeteilt auf alle "
+"in der WG."
+
+msgid "Add as expense"
+msgstr "Als Ausgabe eintragen"
+
+msgid "Already billed"
+msgstr "Schon abgerechnet"
+
+#, python-format
+msgid "Join %(wg)s?"
+msgstr "%(wg)s beitreten?"
+
+#, python-format
+msgid ""
+"%(name)s invited you to share expenses, the Putzplan and the shopping list."
+msgstr ""
+"%(name)s hat dich eingeladen, Ausgaben, Putzplan und Einkaufsliste zu "
+"teilen."
+
+msgid "Join WG"
+msgstr "WG beitreten"
+
+msgid "Invite link not valid"
+msgstr "Einladungslink ungültig"
+
+msgid "This link has expired or was replaced. Ask a WG admin for a new one."
+msgstr ""
+"Dieser Link ist abgelaufen oder wurde ersetzt. Frag einen WG-Admin nach "
+"einem neuen."
+
+msgid "Back to your WGs"
+msgstr "Zurück zu deinen WGs"
+
+msgid "Flatmates"
+msgstr "Mitbewohner*innen"
+
+msgid "Admin"
+msgstr "Admin"
+
+#, python-format
+msgid "Remove %(name)s from this WG?"
+msgstr "%(name)s aus dieser WG entfernen?"
+
+msgid "Invite a flatmate"
+msgstr "Mitbewohner*in einladen"
+
+#, python-format
+msgid "Anyone with this link can join until %(date)s."
+msgstr "Mit diesem Link kann bis %(date)s jede Person beitreten."
+
+msgid "Invite link"
+msgstr "Einladungslink"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Create a new link"
+msgstr "Neuen Link erstellen"
+
+msgid "Create invite link"
+msgstr "Einladungslink erstellen"
+
+msgid "Leave this WG? You need a new invite link to come back."
+msgstr ""
+"Diese WG verlassen? Um zurückzukommen, brauchst du einen neuen "
+"Einladungslink."
+
+msgid "Leave WG"
+msgstr "WG verlassen"
+
+msgid "Your WGs"
+msgstr "Deine WGs"
+
+msgid ""
+"You are not in a WG yet. Create one, or open an invite link from a flatmate."
+msgstr ""
+"Du bist noch in keiner WG. Gründe eine oder öffne einen Einladungslink."
+
+msgid "Create a WG"
+msgstr "WG gründen"
+
+msgid "Create"
+msgstr "Erstellen"
+
+msgid "Member"
+msgstr "Mitglied"
+
+msgid "Only WG admins can invite flatmates."
+msgstr "Nur WG-Admins können Leute einladen."
+
+msgid "This invite link is invalid or has expired."
+msgstr "Dieser Einladungslink ist ungültig oder abgelaufen."
+
+msgid "You are not a member of this WG."
+msgstr "Du bist kein Mitglied dieser WG."
+
+msgid "Only WG admins can remove members."
+msgstr "Nur WG-Admins können Mitglieder entfernen."
+
+msgid "Use 'Leave WG' to remove yourself."
+msgstr "Nutze „WG verlassen“, um dich selbst zu entfernen."
+
+msgid "This person is no longer a member."
+msgstr "Diese Person ist kein Mitglied mehr."
+
+msgid "WG created. Invite your flatmates next."
+msgstr "WG gegründet. Lade jetzt deine Mitbewohner*innen ein."
+
+msgid "New invite link created. Older links no longer work."
+msgstr "Neuer Einladungslink erstellt. Ältere Links funktionieren nicht mehr."
+
+#, python-format
+msgid "Welcome to %(wg)s!"
+msgstr "Willkommen in %(wg)s!"
+
+#, python-format
+msgid "You left %(wg)s."
+msgstr "Du hast %(wg)s verlassen."
+
+#, python-format
+msgid "%(name)s was removed."
+msgstr "%(name)s wurde entfernt."

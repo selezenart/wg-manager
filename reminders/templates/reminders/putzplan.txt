@@ -1,0 +1,8 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.name wg_name=wg.name %}Hi {{ name }},
+
+these are your tasks in {{ wg_name }} this week:{% endblocktranslate %}
+{% for a in assignments %}
+- {{ a.chore.name }}{% endfor %}
+
+{% translate "Open the Putzplan:" %} {{ url }}
+{% endautoescape %}

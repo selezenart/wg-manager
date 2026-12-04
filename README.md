@@ -4,9 +4,9 @@ A web app for shared flats (WGs) in Germany: shared expenses settled with the
 fewest bank transfers, a fair rotating Putzplan, and a shared shopping list.
 Built with Django.
 
-> Status: week 4 of 6. Accounts, WGs, invite links, expenses, balances,
-> settle-up, monthly costs, the Putzplan and the shopping list work.
-> The REST API, reminders and German translation come next.
+> Status: week 5 of 6. Everything in the scope works: expenses, settle-up,
+> monthly costs, the Putzplan, the shopping list, a REST API, e-mail reminders,
+> and German and English. Next: deployment.
 
 ## Run it
 
@@ -136,3 +136,45 @@ someone opens them; a unique constraint stops double-booking.
 
 Add items, tick them off in the shop, then turn the ticked items into one
 expense (paid by you, split equally) by typing the total from the receipt.
+
+## REST API
+
+Everything in the app is also available as JSON under `/api/`, documented with
+OpenAPI at **`/api/docs/`** (Swagger UI) and `/api/schema/`. Log in with the
+session, or get a token:
+
+```bash
+curl -X POST localhost:8000/api/auth/token/ -d username=anna@example.com -d password=...
+curl -H "Authorization: Token <token>" localhost:8000/api/wgs/
+```
+
+Money is always integer `amount_cents`. Every endpoint lives under
+`/api/wgs/{wg}/...` and answers 404 to anyone who isn't a member of that WG,
+including when a member of one WG uses another WG's object ids; tests check
+this for every endpoint that takes an id. User fields (payer, sender,
+receiver) only accept people from that WG and give the same answer for "no
+such user" and "user from another WG", so the API can't be used to find out
+which user ids exist. Writes go through the same service functions as the web
+pages, so the rules and the expense history are identical.
+
+## Reminders
+
+Celery beat sends two e-mails, each in the recipient's language:
+
+- **Monday 08:00:** your Putzplan tasks for the week (not if you're away).
+- **Daily 18:00:** if you've owed money for over 14 days and haven't paid
+  anything in that time, a reminder with the transfer to make. At most once a
+  week.
+
+A `ReminderLog` row per person, WG and week (unique constraint) makes both
+jobs safe to run twice; a failed send leaves no log row, so it's retried.
+
+## Languages
+
+German and English (`locale/de/`). Each user's language is saved on their
+account and used for pages and e-mails. After changing strings:
+
+```bash
+python manage.py makemessages -l de --ignore=.venv --no-location
+python manage.py compilemessages -l de --ignore=.venv   # needs GNU gettext
+```
