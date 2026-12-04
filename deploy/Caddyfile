@@ -1,0 +1,26 @@
+# Caddy gets a Let's Encrypt certificate for $DOMAIN on first start and renews
+# it on its own. With DOMAIN=localhost it uses its own local CA instead, which
+# is how the production setup is tested on a laptop.
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Receipts are at most 5 MB; leave room for the rest of the form.
+	request_body {
+		max_size 10MB
+	}
+
+	reverse_proxy web:8000 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

@@ -39,5 +39,12 @@
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-footer">
+    <a href="{% url 'privacy' %}">{% translate "Privacy" %}</a>
+    {% if user.is_authenticated %}
+      · <a href="{% url 'account_export' %}">{% translate "Download my data" %}</a>
+      · <a href="{% url 'account_delete' %}">{% translate "Delete account" %}</a>
+    {% endif %}
+  </footer>
 </body>
 </html>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 10:55+0100\n"
+"POT-Creation-Date: 2026-12-04 11:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,6 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Your password"
+msgstr "Dein Passwort"
+
+msgid "The password is not correct."
+msgstr "Das Passwort ist nicht richtig."
+
 msgid "email address"
 msgstr "E-Mail-Adresse"
 
@@ -26,6 +32,16 @@ msgstr "Name"
 
 msgid "language"
 msgstr "Sprache"
+
+msgid "Deleted user"
+msgstr "Löschen"
+
+#, python-format
+msgid "Settle up in %(wgs)s first."
+msgstr "Rechne zuerst in %(wgs)s ab."
+
+msgid "Your account has been deleted."
+msgstr "Dein Konto wurde gelöscht."
 
 msgid "How often"
 msgstr "Wie oft"
@@ -309,7 +325,7 @@ msgid "%(cents)s to %(to)s"
 msgstr "%(cents)s an %(to)s"
 
 msgid "Settle up:"
-msgstr "Abrechnen"
+msgstr "Abrechnen:"
 
 #, python-format
 msgid ""
@@ -322,7 +338,7 @@ msgstr ""
 "das sind diese Woche deine Aufgaben in %(wg_name)s:"
 
 msgid "Open the Putzplan:"
-msgstr "Putzplan"
+msgstr "Zum Putzplan:"
 
 msgid "Item"
 msgstr "Artikel"
@@ -368,6 +384,44 @@ msgstr "Schreib, was gekauft werden soll."
 msgid "Added as an expense: %(a)s, split between everyone."
 msgstr "Als Ausgabe eingetragen: %(a)s, auf alle aufgeteilt."
 
+msgid "Delete account"
+msgstr "Konto löschen"
+
+msgid ""
+"This removes you from all your WGs, signs you out and makes your login "
+"unusable. This cannot be undone."
+msgstr ""
+"Damit verlässt du alle deine WGs, wirst abgemeldet und kannst dich nicht "
+"mehr anmelden. Das lässt sich nicht rückgängig machen."
+
+#, python-format
+msgid ""
+"Expenses, payments and history you shared with your flatmates stay, so their"
+" balances remain correct. Your name, e-mail address and password are erased,"
+" including in the expense history, where your name shows as “Deleted user”. "
+"Free text that you or others typed, such as expense descriptions or shopping"
+" items, is not cleaned automatically; write to %(contact_email)s if "
+"something there needs to go."
+msgstr ""
+"Ausgaben, Zahlungen und Verlauf, die du mit deinen Mitbewohner*innen teilst,"
+" bleiben, damit ihre Salden stimmen. Dein Name, deine E-Mail-Adresse und "
+"dein Passwort werden gelöscht, auch im Verlauf der Ausgaben, wo dann "
+"„Deleted user“ steht. Freitext, den du oder andere eingegeben haben, etwa "
+"Beschreibungen von Ausgaben oder Einkaufsartikel, wird nicht automatisch "
+"bereinigt; schreib an %(contact_email)s, wenn dort etwas weg soll."
+
+msgid "Want a copy first?"
+msgstr "Vorher eine Kopie?"
+
+msgid "Download my data"
+msgstr "Meine Daten herunterladen"
+
+msgid "You still have an open balance. Settle up first in:"
+msgstr "Du hast noch einen offenen Saldo. Rechne zuerst ab in:"
+
+msgid "Delete my account"
+msgstr "Mein Konto löschen"
+
 msgid "Log out"
 msgstr "Abmelden"
 
@@ -379,6 +433,9 @@ msgstr "Registrieren"
 
 msgid "Language"
 msgstr "Sprache"
+
+msgid "Privacy"
+msgstr "Datenschutz"
 
 msgid "Chores"
 msgstr "Aufgaben"
@@ -640,6 +697,109 @@ msgstr ""
 
 msgid "No payments recorded yet."
 msgstr "Noch keine Zahlungen eingetragen."
+
+msgid "What we store"
+msgstr "Was wir speichern"
+
+msgid ""
+"Your account: name, e-mail address, language and a password hash (never the "
+"password itself). The data you and your flatmates enter: expenses, receipt "
+"photos, payments, the Putzplan and the shopping list. A log of the reminder "
+"e-mails we sent you."
+msgstr ""
+"Dein Konto: Name, E-Mail-Adresse, Sprache und ein Passwort-Hash (nie das "
+"Passwort selbst). Was du und deine Mitbewohner*innen eingeben: Ausgaben, "
+"Fotos von Kassenbons, Zahlungen, den Putzplan und die Einkaufsliste. Ein "
+"Protokoll der Erinnerungs-E-Mails, die wir dir geschickt haben."
+
+msgid "Why"
+msgstr "Warum"
+
+msgid ""
+"To run the app for your WG (GDPR Art. 6(1)(b), performance of a contract)."
+msgstr ""
+"Um die App für deine WG zu betreiben (Art. 6 Abs. 1 lit. b DSGVO, "
+"Vertragserfüllung)."
+
+msgid "Who sees it"
+msgstr "Wer es sieht"
+
+msgid ""
+"Only the members of the same WG. Nobody else. There are no ads, no tracking "
+"and no analytics."
+msgstr ""
+"Nur die Mitglieder derselben WG. Sonst niemand. Keine Werbung, kein "
+"Tracking, keine Analyse."
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid ""
+"Only the session cookie, the CSRF cookie and the language cookie. No "
+"tracking cookies."
+msgstr ""
+"Nur das Sitzungs-Cookie, das CSRF-Cookie und das Sprach-Cookie. Keine "
+"Tracking-Cookies."
+
+msgid "E-mails"
+msgstr "E-Mails"
+
+msgid "We only send the Putzplan reminder and the reminder about open debts."
+msgstr ""
+"Wir schicken nur die Putzplan-Erinnerung und die Erinnerung an offene "
+"Schulden."
+
+msgid "Where it lives"
+msgstr "Wo es liegt"
+
+msgid "On the server that runs this app. Backups are kept on the same server."
+msgstr ""
+"Auf dem Server, auf dem diese App läuft. Backups liegen auf demselben "
+"Server."
+
+msgid "How long"
+msgstr "Wie lange"
+
+msgid ""
+"As long as your account exists. When you delete your account, you are "
+"removed from your WGs and your name, e-mail address and password are erased,"
+" including in the expense history. Expenses, payments and history shared "
+"with your flatmates stay, attributed to “Deleted user”, so that their "
+"balances remain correct. Free text that you or others typed (expense "
+"descriptions, shopping items) is not cleaned automatically; write to the "
+"contact address below if something there needs to go."
+msgstr ""
+"Solange dein Konto besteht. Wenn du dein Konto löschst, wirst du aus deinen "
+"WGs entfernt und dein Name, deine E-Mail-Adresse und dein Passwort werden "
+"gelöscht, auch im Verlauf der Ausgaben. Ausgaben, Zahlungen und Verlauf, die"
+" du mit deinen Mitbewohner*innen teilst, bleiben unter „Deleted user“ "
+"erhalten, damit ihre Salden stimmen. Freitext, den du oder andere eingegeben"
+" haben (Beschreibungen von Ausgaben, Einkaufsartikel), wird nicht "
+"automatisch bereinigt; schreib an die Kontaktadresse unten, wenn dort etwas "
+"weg soll."
+
+msgid "Your rights"
+msgstr "Deine Rechte"
+
+msgid "Access:"
+msgstr "Auskunft:"
+
+msgid "log in and use “Download my data”."
+msgstr "melde dich an und nutze „Meine Daten herunterladen“."
+
+msgid "Deletion:"
+msgstr "Löschung:"
+
+msgid "log in and use “Delete account”."
+msgstr "melde dich an und nutze „Konto löschen“."
+
+#, python-format
+msgid ""
+"Correction and anything else: write to %(contact_email)s, the person running"
+" this WG Manager instance."
+msgstr ""
+"Berichtigung und alles andere: schreib an %(contact_email)s, die Person, die"
+" diese WG-Manager-Instanz betreibt."
 
 msgid "New here?"
 msgstr "Neu hier?"

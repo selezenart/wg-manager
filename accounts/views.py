@@ -1,11 +1,19 @@
 from django.conf import settings
-from django.contrib.auth import login
+from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 from django.views.i18n import set_language as django_set_language
 
-from .forms import SignupForm
+from . import services
+from .forms import DeleteAccountForm, SignupForm
 
 
 @require_POST
@@ -47,19 +55,42 @@ def signup(request):
     )
 
 
-# --- GDPR (week 6 contract; built in Track B) -----------------------------------
+# --- GDPR -----------------------------------------------------------------------
 
 
 def privacy(request):
     """Public privacy page (no login needed)."""
-    raise NotImplementedError
+    return render(request, "privacy.html", {"contact_email": settings.PRIVACY_CONTACT_EMAIL})
 
 
+@never_cache
+@login_required
 def export_data(request):
     """Logged-in user downloads their own data as JSON."""
-    raise NotImplementedError
+    data = services.export_user_data(request.user)
+    response = JsonResponse(data, json_dumps_params={"indent": 2, "ensure_ascii": False})
+    filename = f"wg-manager-data-{timezone.localdate().isoformat()}.json"
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return response
 
 
+@login_required
 def delete_account(request):
     """Logged-in user deletes their account (GET confirms, POST deletes)."""
-    raise NotImplementedError
+    form = DeleteAccountForm(request.user, request.POST or None)
+    open_wgs = services.wgs_with_open_balance(request.user)
+    if request.method == "POST" and form.is_valid() and not open_wgs:
+        try:
+            services.delete_account(request.user)
+        except ValidationError as exc:
+            form.add_error(None, exc)
+        else:
+            logout(request)
+            messages.success(request, _("Your account has been deleted."))
+            return redirect("login")
+    context = {
+        "form": form,
+        "open_wgs": open_wgs,
+        "contact_email": settings.PRIVACY_CONTACT_EMAIL,
+    }
+    return render(request, "accounts/delete.html", context)

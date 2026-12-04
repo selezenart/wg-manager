@@ -1,12 +1,36 @@
 # WG Manager
 
 A web app for shared flats (WGs) in Germany: shared expenses settled with the
-fewest bank transfers, a fair rotating Putzplan, and a shared shopping list.
-Built with Django.
+fewest bank transfers, a fair rotating Putzplan, monthly costs like internet
+and Rundfunkbeitrag, and a shared shopping list. German and English.
 
-> Status: week 5 of 6. Everything in the scope works: expenses, settle-up,
-> monthly costs, the Putzplan, the shopping list, a REST API, e-mail reminders,
-> and German and English. Next: deployment.
+Built with Django 5, PostgreSQL, Celery + Redis, Django REST Framework, and
+server-rendered templates. Tested with pytest and Hypothesis (97% coverage),
+deployed with Docker Compose and Caddy.
+
+| Expenses and balances | Settle up with the fewest transfers |
+|---|---|
+| ![Expenses](docs/screenshots/expenses.jpg) | ![Settle up](docs/screenshots/settle-up.jpg) |
+| **Fair Putzplan** | **Shopping list → expense in one step** |
+| ![Putzplan](docs/screenshots/putzplan.jpg) | ![Shopping list](docs/screenshots/shopping.jpg) |
+
+## What it does
+
+- **Expenses:** split equally, by shares (2:1 for the bigger room) or by exact
+  amounts; receipt photos; full edit history.
+- **Settle up:** the shortest list of bank transfers that clears every debt,
+  with one tap to record a payment.
+- **Monthly costs:** internet, Rundfunkbeitrag and electricity are added
+  automatically every month.
+- **Putzplan:** a weekly rotation that stays fair when someone skips a task,
+  swaps it or is away.
+- **Shopping list:** tick items off in the shop, then turn them into one
+  expense by typing the receipt total.
+- **Reminders by e-mail:** this week's tasks on Mondays, and debts older than
+  two weeks.
+- **REST API** with OpenAPI docs, for everything above.
+- **Privacy:** only your WG sees your data; download it as JSON or delete your
+  account any time.
 
 ## Run it
 
@@ -30,6 +54,15 @@ cp .env.example .env
 python manage.py migrate
 python manage.py runserver
 ```
+
+## Deploy
+
+A small VPS (2 vCPU, 4 GB, a few euros a month) runs the whole stack with
+`docker-compose.prod.yml`: Caddy with automatic HTTPS, gunicorn, a Celery
+worker and beat, PostgreSQL and Redis. [`deploy/DEPLOY.md`](deploy/DEPLOY.md)
+walks through it step by step; `deploy/deploy.sh` updates the app and
+`deploy/backup.sh` backs up the database and receipts every night (restoring
+is tested). `/healthz` reports whether the app and database are up.
 
 ## Tests
 
@@ -139,6 +172,8 @@ expense (paid by you, split equally) by typing the total from the receipt.
 
 ## REST API
 
+![API docs](docs/screenshots/api-docs.jpg)
+
 Everything in the app is also available as JSON under `/api/`, documented with
 OpenAPI at **`/api/docs/`** (Swagger UI) and `/api/schema/`. Log in with the
 session, or get a token:
@@ -178,3 +213,14 @@ account and used for pages and e-mails. After changing strings:
 python manage.py makemessages -l de --ignore=.venv --no-location
 python manage.py compilemessages -l de --ignore=.venv   # needs GNU gettext
 ```
+
+## Privacy
+
+Only members of the same WG see its data. There are no ads, no tracking and
+no analytics; the only cookies are the session, CSRF and language cookies.
+Users can download all their data as JSON and delete their account. Deleting
+is refused while they still owe or are owed money, so flatmates' balances stay
+right. The account is then anonymised: name, e-mail and password are erased,
+including in the expense history, while the shared expenses stay as
+"Deleted user". The privacy page in the app (`/privacy/`) says exactly this.
+

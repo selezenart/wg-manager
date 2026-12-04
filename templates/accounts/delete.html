@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete account" %} · WG Manager{% endblock %}
+{% block content %}
+<h1>{% translate "Delete account" %}</h1>
+<div class="card">
+  <p>{% translate "This removes you from all your WGs, signs you out and makes your login unusable. This cannot be undone." %}</p>
+  <p>{% blocktranslate %}Expenses, payments and history you shared with your flatmates stay, so their balances remain correct. Your name, e-mail address and password are erased, including in the expense history, where your name shows as “Deleted user”. Free text that you or others typed, such as expense descriptions or shopping items, is not cleaned automatically; write to {{ contact_email }} if something there needs to go.{% endblocktranslate %}</p>
+  <p>{% translate "Want a copy first?" %} <a href="{% url 'account_export' %}">{% translate "Download my data" %}</a></p>
+</div>
+{% if open_wgs %}
+<p class="flash flash-error" role="alert">
+  {% translate "You still have an open balance. Settle up first in:" %}
+  {% for wg in open_wgs %}<a href="{{ wg.get_absolute_url }}">{{ wg.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+</p>
+{% else %}
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="danger">{% translate "Delete my account" %}</button>
+</form>
+{% endif %}
+{% endblock %}

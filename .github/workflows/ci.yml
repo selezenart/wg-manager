@@ -50,3 +50,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build -t wg-manager .
+      - name: Production compose file is valid
+        env:
+          ENV_FILE: .env.prod.example
+        run: docker compose --env-file .env.prod.example -f docker-compose.prod.yml config -q
+      - name: Deploy scripts parse
+        run: sh -n deploy/deploy.sh && sh -n deploy/backup.sh

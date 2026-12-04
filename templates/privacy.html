@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Privacy" %} · WG Manager{% endblock %}
+{% block content %}
+<h1>{% translate "Privacy" %}</h1>
+<div class="card">
+  <h2>{% translate "What we store" %}</h2>
+  <p>{% translate "Your account: name, e-mail address, language and a password hash (never the password itself). The data you and your flatmates enter: expenses, receipt photos, payments, the Putzplan and the shopping list. A log of the reminder e-mails we sent you." %}</p>
+
+  <h2>{% translate "Why" %}</h2>
+  <p>{% translate "To run the app for your WG (GDPR Art. 6(1)(b), performance of a contract)." %}</p>
+
+  <h2>{% translate "Who sees it" %}</h2>
+  <p>{% translate "Only the members of the same WG. Nobody else. There are no ads, no tracking and no analytics." %}</p>
+
+  <h2>{% translate "Cookies" %}</h2>
+  <p>{% translate "Only the session cookie, the CSRF cookie and the language cookie. No tracking cookies." %}</p>
+
+  <h2>{% translate "E-mails" %}</h2>
+  <p>{% translate "We only send the Putzplan reminder and the reminder about open debts." %}</p>
+
+  <h2>{% translate "Where it lives" %}</h2>
+  <p>{% translate "On the server that runs this app. Backups are kept on the same server." %}</p>
+
+  <h2>{% translate "How long" %}</h2>
+  <p>{% translate "As long as your account exists. When you delete your account, you are removed from your WGs and your name, e-mail address and password are erased, including in the expense history. Expenses, payments and history shared with your flatmates stay, attributed to “Deleted user”, so that their balances remain correct. Free text that you or others typed (expense descriptions, shopping items) is not cleaned automatically; write to the contact address below if something there needs to go." %}</p>
+
+  <h2>{% translate "Your rights" %}</h2>
+  <ul>
+    <li>{% translate "Access:" %}
+      {% if user.is_authenticated %}<a href="{% url 'account_export' %}">{% translate "Download my data" %}</a>{% else %}{% translate "log in and use “Download my data”." %}{% endif %}</li>
+    <li>{% translate "Deletion:" %}
+      {% if user.is_authenticated %}<a href="{% url 'account_delete' %}">{% translate "Delete account" %}</a>{% else %}{% translate "log in and use “Delete account”." %}{% endif %}</li>
+    <li>{% blocktranslate %}Correction and anything else: write to {{ contact_email }}, the person running this WG Manager instance.{% endblocktranslate %}</li>
+  </ul>
+</div>
+{% endblock %}

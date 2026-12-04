@@ -105,3 +105,6 @@ td.neg { color: var(--danger); }
   background: #fff; border: 2px solid var(--accent); border-radius: 6px;
 }
 .tickbox:hover { background: #e8f2ec; }
+
+.site-footer { max-width: 40rem; margin: 2rem auto 1rem; padding: 0 1rem; font-size: 0.8rem; color: var(--muted); }
+.site-footer a { color: var(--muted); }

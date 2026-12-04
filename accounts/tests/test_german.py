@@ -79,3 +79,25 @@ def test_reminder_mail_in_german(german, mailoutbox):
     assert to_anna.subject == "Putzplan diese Woche in Altbau"
     assert "das sind diese Woche deine Aufgaben" in to_anna.body
     assert to_ben.subject == "Putzplan this week in Altbau"
+
+
+@pytest.mark.parametrize(
+    "url_name,needle",
+    [
+        ("privacy", "Was wir speichern"),
+        ("account_delete", "Mein Konto löschen"),
+    ],
+)
+def test_gdpr_pages_are_german(client, german, url_name, needle):
+    _, anna, _ = german
+    client.force_login(anna)
+    page = client.get(reverse(url_name)).content.decode()
+    assert needle in page
+    assert "Datenschutz" in page  # footer link
+
+
+def test_no_fuzzy_guesses_shipped():
+    """makemessages pre-fills new strings with similar old translations; none may ship."""
+    with translation.override("de"):
+        assert translation.gettext("Delete account") == "Konto löschen"
+        assert translation.gettext("Why") == "Warum"
