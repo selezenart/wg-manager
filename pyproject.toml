@@ -12,7 +12,7 @@ addopts = "--strict-markers"
 filterwarnings = ["ignore:No directory at:UserWarning"]
 
 [tool.coverage.run]
-source = ["accounts", "wgs", "expenses", "chores", "shopping"]
+source = ["accounts", "wgs", "expenses", "chores", "shopping", "api", "reminders"]
 omit = ["*/migrations/*", "*/tests/*"]
 
 [tool.coverage.report]

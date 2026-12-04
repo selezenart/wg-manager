@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import RedirectView
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from rest_framework.authtoken.views import obtain_auth_token
 
 from accounts import views as account_views
 
@@ -14,4 +16,8 @@ urlpatterns = [
     path("wgs/<int:pk>/expenses/", include("expenses.urls")),
     path("wgs/<int:pk>/putzplan/", include("chores.urls")),
     path("wgs/<int:pk>/shopping/", include("shopping.urls")),
+    path("api/auth/token/", obtain_auth_token, name="api-token"),
+    path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
+    path("api/docs/", SpectacularSwaggerView.as_view(url_name="api-schema"), name="api-docs"),
+    path("api/", include("api.urls")),
 ]
