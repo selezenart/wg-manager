@@ -259,7 +259,7 @@ def test_receipt_wrong_type_rejected(client, flat, receipt_file):
 def test_receipt_too_big_rejected(client, flat, receipt_file):
     wg, anna, ben, cem = flat
     client.force_login(anna)
-    data = post_data([anna, ben, cem], receipt=receipt_file(size=5 * 1024 * 1024 + 1))
+    data = post_data([anna, ben, cem], receipt=receipt_file(size=4 * 1024 * 1024 + 1))
     resp = client.post(reverse("expenses:create", args=[wg.pk]), data)
     assert "receipt" in resp.context["form"].errors
 

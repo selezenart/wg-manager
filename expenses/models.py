@@ -18,7 +18,9 @@ from wgs.models import WG
 from . import splits
 
 RECEIPT_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "heic", "pdf"]
-RECEIPT_MAX_BYTES = 5 * 1024 * 1024
+# Vercel Functions accept request bodies up to 4.5 MB; keep the photo itself
+# under 4 MB so the rest of the form fits.
+RECEIPT_MAX_BYTES = 4 * 1024 * 1024
 
 
 def receipt_path(instance, filename):
@@ -28,7 +30,7 @@ def receipt_path(instance, filename):
 
 def validate_receipt_size(file):
     if file.size > RECEIPT_MAX_BYTES:
-        raise ValidationError(_("Receipts can be at most 5 MB."))
+        raise ValidationError(_("Receipts can be at most 4 MB."))
 
 
 class ExpenseQuerySet(models.QuerySet):

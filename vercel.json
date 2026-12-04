@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "schedules": {
+    "recurring-expenses": {
+      "schedule": "0 6 * * *",
+      "timezone": "Europe/Berlin",
+      "path": "/internal/jobs/recurring-expenses/",
+      "requestMethod": "POST"
+    },
+    "putzplan-reminders": {
+      "schedule": "0 8 * * 1",
+      "timezone": "Europe/Berlin",
+      "path": "/internal/jobs/putzplan-reminders/",
+      "requestMethod": "POST"
+    },
+    "debt-reminders": {
+      "schedule": "0 18 * * *",
+      "timezone": "Europe/Berlin",
+      "path": "/internal/jobs/debt-reminders/",
+      "requestMethod": "POST"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Not part of the deployed app: hidden files and folders (git, venv, local
+# tool config, .env files), docs, local data and build leftovers.
+.*
+!.python-version
+*.md
+docs/
+*.sqlite3
+media/
+staticfiles/
+backups/
+htmlcov/
+**/__pycache__

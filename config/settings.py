@@ -4,6 +4,7 @@ All secrets and environment-specific values come from environment variables
 (optionally loaded from a .env file in the project root).
 """
 
+import os
 from pathlib import Path
 
 import environ
@@ -15,12 +16,25 @@ env = environ.Env(
     ALLOWED_HOSTS=(list, ["localhost", "127.0.0.1"]),
     CSRF_TRUSTED_ORIGINS=(list, []),
 )
-environ.Env.read_env(BASE_DIR / ".env")
+# A local .env for development; tests can switch it off with DJANGO_READ_DOT_ENV=0.
+if os.environ.get("DJANGO_READ_DOT_ENV", "1") != "0":
+    environ.Env.read_env(BASE_DIR / ".env")
 
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = env("CSRF_TRUSTED_ORIGINS")
+
+# On Vercel, accept the deployment's own hostnames (production domain, branch
+# and per-deployment URLs) without listing them by hand.
+ON_VERCEL = env.bool("VERCEL", default=False)
+VERCEL_HOST_VARS = ("VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL", "VERCEL_URL")
+if ON_VERCEL:
+    for _var in VERCEL_HOST_VARS:
+        _host = env(_var, default="")
+        if _host and _host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(_host)
+            CSRF_TRUSTED_ORIGINS.append(f"https://{_host}")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -75,6 +89,11 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # DATABASE_URL, e.g. postgres://wg:wg@localhost:5432/wg
 DATABASES = {"default": env.db("DATABASE_URL")}
+if ON_VERCEL:
+    # Neon's pooled connection string goes through PgBouncer in transaction
+    # mode: no persistent connections, no server-side cursors.
+    DATABASES["default"]["CONN_MAX_AGE"] = 0
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 
 AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "login"
@@ -98,8 +117,14 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+# Receipts: a private Vercel Blob store when one is connected, else the disk.
+_BLOB_CONNECTED = bool(env("BLOB_READ_WRITE_TOKEN", default="") or env("BLOB_STORE_ID", default=""))
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": {
+        "BACKEND": "config.blob_storage.VercelBlobStorage"
+        if _BLOB_CONNECTED
+        else "django.core.files.storage.FileSystemStorage"
+    },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
         if not DEBUG
@@ -128,7 +153,14 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="WG Manager <noreply@loca
 # Shown on the privacy page as the contact for data requests.
 PRIVACY_CONTACT_EMAIL = env("PRIVACY_CONTACT_EMAIL", default="privacy@example.com")
 # Used in reminder e-mails to link back to the app.
-SITE_URL = env("SITE_URL", default="http://localhost:8000")
+SITE_URL = env(
+    "SITE_URL",
+    default=f"https://{env('VERCEL_PROJECT_PRODUCTION_URL')}"
+    if env("VERCEL_PROJECT_PRODUCTION_URL", default="")
+    else "http://localhost:8000",
+)
+# Bearer token Vercel Schedules sends to the scheduled-job URLs (config/jobs.py).
+CRON_SECRET = env("CRON_SECRET", default="")
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [

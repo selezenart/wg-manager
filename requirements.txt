@@ -6,3 +6,4 @@ whitenoise>=6.9
 celery[redis]>=5.4
 djangorestframework>=3.15
 drf-spectacular>=0.28
+vercel-blob>=0.6
