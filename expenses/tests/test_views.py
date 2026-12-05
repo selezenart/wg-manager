@@ -387,3 +387,15 @@ def test_detail_actions_render_side_by_side(client, flat, expense):
     client.force_login(flat[1])
     page = client.get(expense.get_absolute_url()).content.decode()
     assert '<div class="actions">' in page
+
+
+def test_form_shrinks_big_photos_before_upload(client, flat):
+    """Phone photos over the limit are scaled down in the browser; the page
+    carries the limit and the message for files that still don't fit."""
+    from expenses.models import RECEIPT_MAX_BYTES
+
+    wg, anna, _, _ = flat
+    client.force_login(anna)
+    page = client.get(reverse("expenses:create", args=[wg.pk])).content.decode()
+    assert f"var MAX = {RECEIPT_MAX_BYTES};" in page
+    assert "Receipts can be at most 4 MB." in page

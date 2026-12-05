@@ -13,7 +13,7 @@ from wgs.permissions import membership_required
 from . import services
 from .balances import wg_balances
 from .forms import ExpenseForm, RecurringExpenseForm, SettlementForm
-from .models import Expense, RecurringExpense, Settlement
+from .models import RECEIPT_MAX_BYTES, Expense, RecurringExpense, Settlement
 from .money import cents_to_input, format_euro
 
 RECEIPT_CONTENT_TYPES = {
@@ -92,7 +92,11 @@ def expense_create(request, wg, membership):
             if "add_another" in request.POST:
                 return redirect("expenses:create", wg.pk)
             return redirect("expenses:list", wg.pk)
-    return render(request, "expenses/form.html", {"wg": wg, "form": form, "expense": None})
+    return render(
+        request,
+        "expenses/form.html",
+        {"wg": wg, "form": form, "expense": None, "receipt_max_bytes": RECEIPT_MAX_BYTES},
+    )
 
 
 @membership_required()
@@ -139,7 +143,11 @@ def expense_edit(request, wg, membership, expense_id):
         else:
             messages.success(request, _("Expense updated."))
             return redirect(expense)
-    return render(request, "expenses/form.html", {"wg": wg, "form": form, "expense": expense})
+    return render(
+        request,
+        "expenses/form.html",
+        {"wg": wg, "form": form, "expense": expense, "receipt_max_bytes": RECEIPT_MAX_BYTES},
+    )
 
 
 @require_POST

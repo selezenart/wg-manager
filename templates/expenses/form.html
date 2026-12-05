@@ -18,6 +18,7 @@
 
   <p>
     {{ form.receipt.label_tag }} {{ form.receipt }} {{ form.receipt.errors }}
+    <span class="helptext error" id="receipt-error" hidden>{% translate "This file is too big. Receipts can be at most 4 MB." %}</span>
     {% if expense.receipt %}
       <span class="helptext"><a href="{% url 'expenses:receipt' wg.pk expense.pk %}" target="_blank">{% translate "Current receipt" %}</a></span>
       <label class="inline-check">{{ form.clear_receipt }} {{ form.clear_receipt.label }}</label>
@@ -31,4 +32,5 @@
 </form>
 
 {% include "expenses/_split_script.html" %}
+{% include "expenses/_receipt_script.html" %}
 {% endblock %}

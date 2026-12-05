@@ -1,0 +1,50 @@
+{% load i18n %}
+<script>
+  // Phone photos are often bigger than the 4 MB limit (and the hosting
+  // platform rejects requests over 4.5 MB before the app sees them).
+  // Scale big photos down in the browser before uploading; block anything
+  // that still doesn't fit, with a clear message instead of an error page.
+  (function () {
+    var MAX = {{ receipt_max_bytes }};
+    var input = document.querySelector("input[name=receipt]");
+    var error = document.getElementById("receipt-error");
+    if (!input || !window.DataTransfer) return;
+
+    function show(tooBig) {
+      error.hidden = !tooBig;
+      input.setCustomValidity(tooBig ? error.textContent : "");
+    }
+
+    function shrink(file) {
+      return new Promise(function (resolve) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var scale = Math.min(1, 2000 / Math.max(img.width, img.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          canvas.toBlob(resolve, "image/jpeg", 0.85);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    }
+
+    input.addEventListener("change", function () {
+      var file = input.files[0];
+      show(false);
+      if (!file || file.size <= MAX) return;
+      if (!file.type.startsWith("image/")) { show(true); return; }
+      shrink(file).then(function (blob) {
+        if (!blob || blob.size > MAX) { show(true); return; }
+        var name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+        var data = new DataTransfer();
+        data.items.add(new File([blob], name, { type: "image/jpeg" }));
+        input.files = data.files;
+      });
+    });
+  })();
+</script>
