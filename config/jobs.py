@@ -16,6 +16,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
+from demo.services import reset_demo
 from expenses.services import run_recurring_expenses
 from reminders.services import send_debt_reminders, send_putzplan_reminders
 
@@ -25,6 +26,7 @@ JOBS = {
     "recurring-expenses": run_recurring_expenses,
     "putzplan-reminders": send_putzplan_reminders,
     "debt-reminders": send_debt_reminders,
+    "reset-demo": reset_demo,
 }
 
 

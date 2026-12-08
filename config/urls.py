@@ -7,6 +7,7 @@ from rest_framework.authtoken.views import obtain_auth_token
 from accounts import views as account_views
 from config.health import healthz
 from config.jobs import run_job
+from demo import views as demo_views
 
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="wgs:list", permanent=False)),
@@ -14,6 +15,7 @@ urlpatterns = [
     path("healthz", healthz, name="healthz"),
     path("internal/jobs/<slug:name>/", run_job, name="run-job"),
     path("privacy/", account_views.privacy, name="privacy"),
+    path("demo/start/", demo_views.start, name="demo-start"),
     path("accounts/signup/", account_views.signup, name="signup"),
     path("accounts/export/", account_views.export_data, name="account_export"),
     path("accounts/delete/", account_views.delete_account, name="account_delete"),

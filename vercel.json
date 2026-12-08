@@ -22,6 +22,12 @@
       "timezone": "Europe/Berlin",
       "path": "/internal/jobs/debt-reminders/",
       "requestMethod": "POST"
+    },
+    "reset-demo": {
+      "schedule": "0 4 * * *",
+      "timezone": "Europe/Berlin",
+      "path": "/internal/jobs/reset-demo/",
+      "requestMethod": "POST"
     }
   }
 }
