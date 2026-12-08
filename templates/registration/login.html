@@ -8,6 +8,7 @@
   {{ form.as_p }}
   <input type="hidden" name="next" value="{{ next }}">
   <button type="submit">{% translate "Log in" %}</button>
+  <p class="helptext"><a href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a></p>
 </form>
 <p>{% translate "New here?" %}
   <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create an account" %}</a>

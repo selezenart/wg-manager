@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:42+0100\n"
+"POT-Creation-Date: 2026-12-08 17:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -819,6 +819,9 @@ msgstr ""
 "Berichtigung und alles andere: schreib an %(contact_email)s, die Person, die"
 " diese WG-Manager-Instanz betreibt."
 
+msgid "Forgot your password?"
+msgstr "Passwort vergessen?"
+
 msgid "New here?"
 msgstr "Neu hier?"
 
@@ -837,6 +840,90 @@ msgstr ""
 
 msgid "Try the demo"
 msgstr "Demo ansehen"
+
+msgid "Password changed"
+msgstr "Passwort geändert"
+
+msgid "Your new password is set."
+msgstr "Dein neues Passwort ist gesetzt."
+
+msgid "Back to your WGs"
+msgstr "Zurück zu deinen WGs"
+
+msgid "Change password"
+msgstr "Passwort ändern"
+
+msgid "Save new password"
+msgstr "Neues Passwort speichern"
+
+msgid "Your new password is set. You can log in with it now."
+msgstr "Dein neues Passwort ist gesetzt. Du kannst dich jetzt damit anmelden."
+
+msgid "Choose a new password"
+msgstr "Neues Passwort wählen"
+
+msgid "This link doesn't work any more"
+msgstr "Dieser Link funktioniert nicht mehr"
+
+msgid "Password links can be used once and expire after a few days."
+msgstr ""
+"Passwort-Links funktionieren nur einmal und laufen nach ein paar Tagen ab."
+
+msgid "Send a new link"
+msgstr "Neuen Link senden"
+
+msgid "Check your inbox"
+msgstr "Schau in dein Postfach"
+
+msgid ""
+"If an account exists for that address, an e-mail with a link to choose a new"
+" password is on its way. It can take a minute."
+msgstr ""
+"Wenn es zu dieser Adresse ein Konto gibt, ist eine E-Mail mit einem Link für"
+" ein neues Passwort unterwegs. Das kann eine Minute dauern."
+
+msgid ""
+"Nothing arrived? Check your spam folder, or make sure you used the address "
+"you signed up with."
+msgstr ""
+"Nichts angekommen? Schau im Spam-Ordner nach oder prüfe, ob du die Adresse "
+"benutzt hast, mit der du dich registriert hast."
+
+msgid "Back to log in"
+msgstr "Zurück zur Anmeldung"
+
+#, python-format
+msgid ""
+"Hi %(name)s,\n"
+"\n"
+"someone (hopefully you) asked to reset the password for your WG Manager account.\n"
+"Choose a new one here:"
+msgstr ""
+"Hallo %(name)s,\n"
+"\n"
+"jemand (hoffentlich du) möchte das Passwort für dein WG-Manager-Konto zurücksetzen.\n"
+"Wähle hier ein neues:"
+
+msgid ""
+"The link works once and expires after a few days. If you didn't ask for "
+"this, ignore this e-mail: your password stays as it is."
+msgstr ""
+"Der Link funktioniert einmal und läuft nach ein paar Tagen ab. Wenn du das "
+"nicht angefordert hast, ignoriere diese E-Mail: dein Passwort bleibt, wie es"
+" ist."
+
+msgid ""
+"Enter the e-mail address you signed up with. We'll send you a link to choose"
+" a new password."
+msgstr ""
+"Gib die E-Mail-Adresse ein, mit der du dich registriert hast. Wir schicken "
+"dir einen Link, mit dem du ein neues Passwort wählen kannst."
+
+msgid "Send the link"
+msgstr "Link senden"
+
+msgid "Your new WG Manager password"
+msgstr "Dein neues WG-Manager-Passwort"
 
 msgid "Already have an account?"
 msgstr "Schon ein Konto?"
@@ -902,9 +989,6 @@ msgid "This link has expired or was replaced. Ask a WG admin for a new one."
 msgstr ""
 "Dieser Link ist abgelaufen oder wurde ersetzt. Frag einen WG-Admin nach "
 "einem neuen."
-
-msgid "Back to your WGs"
-msgstr "Zurück zu deinen WGs"
 
 msgid "Flatmates"
 msgstr "Mitbewohner*innen"
