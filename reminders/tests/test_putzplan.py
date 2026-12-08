@@ -154,3 +154,15 @@ def test_failed_send_writes_no_log(flat, make_chore, mailoutbox, monkeypatch):
     assert result == {"sent": 0, "skipped": 0, "failed": 1}
     assert ReminderLog.objects.count() == 0
     assert services.send_putzplan_reminders()["sent"] == 1
+
+
+@pytest.mark.django_db
+def test_demo_users_get_no_putzplan_mail(flat, make_chore, mailoutbox):
+    wg, anna, ben, cem = flat
+    for name in ("Bad", "Küche", "Flur"):
+        make_chore(wg, name)
+    anna.email = "anna@demo.invalid"
+    anna.save(update_fields=["email"])
+    result = services.send_putzplan_reminders()
+    assert result["sent"] == 2
+    assert {m.to[0] for m in mailoutbox} == {ben.email, cem.email}

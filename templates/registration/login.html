@@ -12,4 +12,12 @@
 <p>{% translate "New here?" %}
   <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create an account" %}</a>
 </p>
+<section class="card demo-cta">
+  <h2>{% translate "Just looking? Try the demo" %}</h2>
+  <p class="muted">{% translate "Open a ready-made WG with expenses, a Putzplan and a shopping list. No sign-up needed. It is read-only and resets every night." %}</p>
+  <form method="post" action="{% url 'demo-start' %}">
+    {% csrf_token %}
+    <button type="submit" class="secondary">{% translate "Try the demo" %}</button>
+  </form>
+</section>
 {% endblock %}

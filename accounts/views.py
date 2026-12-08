@@ -12,6 +12,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 from django.views.i18n import set_language as django_set_language
 
+from demo.services import is_demo_user
+
 from . import services
 from .forms import DeleteAccountForm, SignupForm
 
@@ -22,6 +24,7 @@ def set_language(request):
     code = request.POST.get("language")
     if (
         request.user.is_authenticated
+        and not is_demo_user(request.user)  # the demo account is shared
         and code in dict(settings.LANGUAGES)
         and code != request.user.language
     ):

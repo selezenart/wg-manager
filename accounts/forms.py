@@ -2,6 +2,8 @@ from django import forms
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.utils.translation import gettext_lazy as _
 
+from demo.services import DEMO_DOMAIN
+
 from .models import User
 
 
@@ -9,6 +11,12 @@ class SignupForm(UserCreationForm):
     class Meta:
         model = User
         fields = ["email", "name", "language"]
+
+    def clean_email(self):
+        email = self.cleaned_data["email"]
+        if email.lower().endswith(DEMO_DOMAIN):
+            raise forms.ValidationError(_("This address is reserved."))
+        return email
 
 
 class AdminUserChangeForm(UserChangeForm):

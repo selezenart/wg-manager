@@ -108,3 +108,7 @@ td.neg { color: var(--danger); }
 
 .site-footer { max-width: 40rem; margin: 2rem auto 1rem; padding: 0 1rem; font-size: 0.8rem; color: var(--muted); }
 .site-footer a { color: var(--muted); }
+
+.demo-banner { margin: 0; padding: 0.4rem 1rem; text-align: center; font-size: 0.85rem; background: #fff4d6; border-bottom: 1px solid #ecd9a0; }
+.demo-cta { margin-top: 1.5rem; }
+.demo-cta h2 { margin-top: 0; font-size: 1.1rem; }

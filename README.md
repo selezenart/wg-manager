@@ -4,9 +4,15 @@ A web app for shared flats (WGs) in Germany: shared expenses settled with the
 fewest bank transfers, a fair rotating Putzplan, monthly costs like internet
 and Rundfunkbeitrag, and a shared shopping list. German and English.
 
-Built with Django 5, PostgreSQL, Celery + Redis, Django REST Framework, and
-server-rendered templates. Tested with pytest and Hypothesis (97% coverage),
-deployed with Docker Compose and Caddy.
+**Live:** https://wg-manager-beta.vercel.app — click **Try the demo** on the
+login page to look around a demo WG without signing up (read-only, rebuilt
+every night). API docs: https://wg-manager-beta.vercel.app/api/docs/
+
+Built with Django 5, PostgreSQL, Django REST Framework and server-rendered
+templates; scheduled jobs run on Vercel Schedules (or Celery + Redis in
+Docker). Tested with pytest and Hypothesis (97% coverage), CI on every push,
+deployed on Vercel (Neon Postgres, private Vercel Blob for receipts), with a
+self-hosted Docker Compose + Caddy setup as an alternative.
 
 | Expenses and balances | Settle up with the fewest transfers |
 |---|---|

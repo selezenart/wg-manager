@@ -1,5 +1,7 @@
 from django.utils import translation
 
+from demo.services import is_demo_user
+
 
 class UserLanguageMiddleware:
     """Use the logged-in user's saved language instead of the browser's.
@@ -13,7 +15,13 @@ class UserLanguageMiddleware:
 
     def __call__(self, request):
         user = getattr(request, "user", None)
-        if user is not None and user.is_authenticated and user.language:
+        # Demo users share one account: cookie / browser decide their language.
+        if (
+            user is not None
+            and user.is_authenticated
+            and user.language
+            and not is_demo_user(user)
+        ):
             translation.activate(user.language)
             request.LANGUAGE_CODE = user.language
         return self.get_response(request)

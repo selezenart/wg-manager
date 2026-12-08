@@ -15,6 +15,7 @@ from django.utils.translation import gettext as _
 
 from chores.models import Absence, ChoreAssignment, week_start
 from chores.services import ensure_week
+from demo.services import is_demo_user
 from expenses.balances import balance_map
 from expenses.models import ExpenseShare, Settlement
 from expenses.money import format_euro
@@ -43,6 +44,8 @@ def _link(name, wg):
 
 def _deliver(*, user, wg, kind, period, subject, template, context):
     """Send one mail and log it atomically. Returns 'sent', 'skipped' or 'failed'."""
+    if is_demo_user(user):
+        return "skipped"  # the shared demo accounts never get mail
     if ReminderLog.objects.filter(user=user, wg=wg, kind=kind, period=period).exists():
         return "skipped"
     try:

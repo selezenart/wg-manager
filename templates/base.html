@@ -33,6 +33,13 @@
       </form>
     </nav>
   </header>
+  {% if is_demo %}
+    <p class="demo-banner" role="note">
+      {% translate "Demo WG — read-only. Data resets every night." %}
+      <a href="{% url 'signup' %}">{% translate "Sign up" %}</a>
+      {% translate "to try it with your own WG." %}
+    </p>
+  {% endif %}
   <main>
     {% for message in messages %}
       <p class="flash flash-{{ message.tags }}" role="status">{{ message }}</p>

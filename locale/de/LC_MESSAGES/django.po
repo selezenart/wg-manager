@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:28+0100\n"
+"POT-Creation-Date: 2026-12-08 15:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This address is reserved."
+msgstr "Diese Adresse ist reserviert."
 
 msgid "Your password"
 msgstr "Dein Passwort"
@@ -114,6 +117,11 @@ msgstr "Willkommen zurück."
 
 msgid "Chore added. It's in the plan from this week."
 msgstr "Aufgabe hinzugefügt. Sie steht ab dieser Woche im Plan."
+
+msgid "This is a read-only demo. Sign up to try it with your own WG."
+msgstr ""
+"Das ist eine Demo zum Anschauen. Registriere dich, um es mit deiner eigenen "
+"WG auszuprobieren."
 
 msgid "What for?"
 msgstr "Wofür?"
@@ -434,6 +442,13 @@ msgstr "Registrieren"
 msgid "Language"
 msgstr "Sprache"
 
+msgid "Demo WG — read-only. Data resets every night."
+msgstr ""
+"Demo-WG – nur zum Anschauen. Die Daten werden jede Nacht zurückgesetzt."
+
+msgid "to try it with your own WG."
+msgstr "um es mit deiner eigenen WG auszuprobieren."
+
 msgid "Privacy"
 msgstr "Datenschutz"
 
@@ -545,9 +560,6 @@ msgstr "Schuldet"
 msgid "Manage chores"
 msgstr "Aufgaben verwalten"
 
-msgid "This file is too big. Receipts can be at most 4 MB."
-msgstr "Diese Datei ist zu groß. Kassenbons dürfen höchstens 4 MB groß sein."
-
 msgid "In"
 msgstr "Dabei"
 
@@ -589,6 +601,9 @@ msgstr "Ausgabe bearbeiten"
 
 msgid "Add expense"
 msgstr "Ausgabe eintragen"
+
+msgid "This file is too big. Receipts can be at most 4 MB."
+msgstr "Diese Datei ist zu groß. Kassenbons dürfen höchstens 4 MB groß sein."
 
 msgid "Current receipt"
 msgstr "Aktueller Kassenbon"
@@ -809,6 +824,19 @@ msgstr "Neu hier?"
 
 msgid "Create an account"
 msgstr "Konto erstellen"
+
+msgid "Just looking? Try the demo"
+msgstr "Nur mal schauen? Probier die Demo"
+
+msgid ""
+"Open a ready-made WG with expenses, a Putzplan and a shopping list. No sign-"
+"up needed. It is read-only and resets every night."
+msgstr ""
+"Öffne eine fertige WG mit Ausgaben, Putzplan und Einkaufsliste. Ohne "
+"Registrierung. Nur zum Anschauen, jede Nacht zurückgesetzt."
+
+msgid "Try the demo"
+msgstr "Demo ansehen"
 
 msgid "Already have an account?"
 msgstr "Schon ein Konto?"

@@ -159,3 +159,13 @@ def test_log_str_and_admin(admin_client, flat, make_debt, mailoutbox):
     services.send_debt_reminders()
     assert "debt" in str(ReminderLog.objects.get())
     assert admin_client.get("/admin/reminders/reminderlog/").status_code == 200
+
+
+@pytest.mark.django_db
+def test_demo_users_get_no_debt_mail(flat, make_debt, mailoutbox):
+    wg, anna, ben, cem = flat
+    ben.email = "ben@demo.invalid"
+    ben.save(update_fields=["email"])
+    make_debt(wg, anna, [anna, ben, cem], amount=3000, days_ago=20)
+    services.send_debt_reminders()
+    assert [m.to[0] for m in mailoutbox] == [cem.email]
