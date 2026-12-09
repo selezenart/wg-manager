@@ -233,7 +233,14 @@ def _build(monkeypatch, **env):
         import vercel_build
     finally:
         sys.path.pop(0)
-    for key in ("VERCEL_ENV", "DATABASE_URL", "DATABASE_URL_UNPOOLED", "MIGRATE_ON_PREVIEW"):
+    for key in (
+        "VERCEL_ENV",
+        "DATABASE_URL",
+        "DATABASE_URL_UNPOOLED",
+        "MIGRATE_ON_PREVIEW",
+        "VERCEL_GIT_COMMIT_REF",
+        "PRODUCTION_DB_ENDPOINT",
+    ):
         monkeypatch.delenv(key, raising=False)
     for key, value in env.items():
         monkeypatch.setenv(key, value)
@@ -257,12 +264,53 @@ def test_build_migrates_over_unpooled_connection(monkeypatch):
     assert run.call_args.kwargs["env"]["DATABASE_URL"] == "postgres://direct"
 
 
+BRANCH_DB = "postgres://u:p@ep-branch.eu-central-1.aws.neon.tech/db"
+PROD_DB = "postgres://u:p@ep-prod.eu-central-1.aws.neon.tech/db"
+SAFE_PREVIEW = dict(
+    VERCEL_ENV="preview",
+    MIGRATE_ON_PREVIEW="1",
+    VERCEL_GIT_COMMIT_REF="feature-x",
+    PRODUCTION_DB_ENDPOINT="ep-prod",
+    DATABASE_URL=BRANCH_DB,
+)
+
+
 def test_build_skips_preview_unless_asked(monkeypatch):
-    assert not _build(monkeypatch, VERCEL_ENV="preview", DATABASE_URL="postgres://x").called
-    run = _build(
-        monkeypatch, VERCEL_ENV="preview", DATABASE_URL="postgres://x", MIGRATE_ON_PREVIEW="1"
-    )
-    assert run.called
+    asked = dict(SAFE_PREVIEW)
+    del asked["MIGRATE_ON_PREVIEW"]
+    assert not _build(monkeypatch, **asked).called
+
+
+def test_preview_migrates_its_own_branch(monkeypatch):
+    assert _build(monkeypatch, **SAFE_PREVIEW).called
+
+
+def test_preview_of_main_never_migrates(monkeypatch, capsys):
+    assert not _build(monkeypatch, **{**SAFE_PREVIEW, "VERCEL_GIT_COMMIT_REF": "main"}).called
+    assert "production branch" in capsys.readouterr().out
+
+
+def test_preview_without_git_branch_never_migrates(monkeypatch):
+    env = dict(SAFE_PREVIEW)
+    del env["VERCEL_GIT_COMMIT_REF"]
+    assert not _build(monkeypatch, **env).called
+
+
+def test_preview_on_production_database_never_migrates(monkeypatch, capsys):
+    run = _build(monkeypatch, **{**SAFE_PREVIEW, "DATABASE_URL": PROD_DB})
+    assert not run.called
+    assert "production database" in capsys.readouterr().out
+
+
+def test_preview_on_pooled_production_database_never_migrates(monkeypatch):
+    pooled = "postgres://u:p@ep-prod-pooler.eu-central-1.aws.neon.tech/db"
+    assert not _build(monkeypatch, **{**SAFE_PREVIEW, "DATABASE_URL": pooled}).called
+
+
+def test_preview_without_known_production_endpoint_never_migrates(monkeypatch):
+    env = dict(SAFE_PREVIEW)
+    del env["PRODUCTION_DB_ENDPOINT"]
+    assert not _build(monkeypatch, **env).called
 
 
 def test_build_skips_without_database(monkeypatch):
@@ -274,6 +322,8 @@ def test_build_logs_which_database_it_migrates(monkeypatch, capsys):
         monkeypatch,
         VERCEL_ENV="preview",
         MIGRATE_ON_PREVIEW="1",
+        VERCEL_GIT_COMMIT_REF="feature-x",
+        PRODUCTION_DB_ENDPOINT="ep-prod",
         DATABASE_URL="postgres://user:s3cret@ep-cool-pooler.eu-central-1.aws.neon.tech/db",
         DATABASE_URL_UNPOOLED="postgres://user:s3cret@ep-cool.eu-central-1.aws.neon.tech/db",
     )
