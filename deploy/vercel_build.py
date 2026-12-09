@@ -9,6 +9,14 @@ MIGRATE_ON_PREVIEW=1 for Preview when previews have their own database
 import os
 import subprocess
 import sys
+from urllib.parse import urlsplit
+
+
+def endpoint(url):
+    """First label of the database host (a Neon endpoint id such as ep-cool-123),
+    so the build log shows which database was migrated. Never the password."""
+    host = urlsplit(url).hostname or ""
+    return host.split(".")[0] or "unknown"
 
 
 def main():
@@ -24,7 +32,8 @@ def main():
     run_env = dict(os.environ)
     if os.environ.get("DATABASE_URL_UNPOOLED"):
         run_env["DATABASE_URL"] = os.environ["DATABASE_URL_UNPOOLED"]
-    print("vercel_build: running migrations")
+    target = endpoint(run_env["DATABASE_URL"])
+    print(f"vercel_build: running migrations, database endpoint: {target}")
     subprocess.run(
         [sys.executable, "manage.py", "migrate", "--noinput"], check=True, env=run_env
     )
