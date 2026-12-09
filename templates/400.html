@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Bad request" %} · WG Manager{% endblock %}
+{% block content %}
+<h1>{% translate "Something was wrong with that request" %}</h1>
+<div class="card">
+  <p>{% translate "Please go back and try again." %}</p>
+  <p><a class="button" href="{% url 'wgs:list' %}">{% translate "Back to your WGs" %}</a></p>
+</div>
+{% endblock %}

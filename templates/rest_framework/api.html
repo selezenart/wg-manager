@@ -1,0 +1,6 @@
+{% extends "rest_framework/base.html" %}
+{% block title %}WG Manager API{% endblock %}
+{% block branding %}
+  <a class="navbar-brand" rel="nofollow" href="/api/docs/">WG Manager API</a>
+  <a class="navbar-brand" href="{% url 'wgs:list' %}">← WG Manager</a>
+{% endblock %}

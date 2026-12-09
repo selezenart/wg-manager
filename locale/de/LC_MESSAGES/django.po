@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:22+0100\n"
+"POT-Creation-Date: 2026-12-09 02:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,240 +18,326 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: accounts/forms.py:18
 msgid "This address is reserved."
 msgstr "Diese Adresse ist reserviert."
 
+#: accounts/forms.py:30
 msgid "Your password"
 msgstr "Dein Passwort"
 
+#: accounts/forms.py:41
 msgid "The password is not correct."
 msgstr "Das Passwort ist nicht richtig."
 
+#: accounts/models.py:39
 msgid "email address"
 msgstr "E-Mail-Adresse"
 
+#: accounts/models.py:40 chores/models.py:20 wgs/models.py:13
 msgid "name"
 msgstr "Name"
 
+#: accounts/models.py:42
 msgid "language"
 msgstr "Sprache"
 
+#: accounts/services.py:25
 msgid "Deleted user"
 msgstr "Löschen"
 
+#: accounts/services.py:186
 #, python-format
 msgid "Settle up in %(wgs)s first."
 msgstr "Rechne zuerst in %(wgs)s ab."
 
+#: accounts/tests/test_german.py:102 templates/accounts/delete.html:3
+#: templates/accounts/delete.html:5 templates/base.html:57
+#: templates/privacy.html:33
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: accounts/tests/test_german.py:103 templates/privacy.html:10
+msgid "Why"
+msgstr "Warum"
+
+#: accounts/views.py:92
 msgid "Your account has been deleted."
 msgstr "Dein Konto wurde gelöscht."
 
+#: chores/forms.py:9
 msgid "How often"
 msgstr "Wie oft"
 
+#: chores/forms.py:12
 msgid "Every week"
 msgstr "Jede Woche"
 
+#: chores/forms.py:13
 msgid "Every 2 weeks"
 msgstr "Alle 2 Wochen"
 
+#: chores/forms.py:14
 msgid "Every 3 weeks"
 msgstr "Alle 3 Wochen"
 
+#: chores/forms.py:15
 msgid "Every 4 weeks"
 msgstr "Alle 4 Wochen"
 
+#: chores/forms.py:22
 msgid "e.g. Bathroom"
 msgstr "z. B. Bad"
 
+#: chores/models.py:22
 msgid "every … weeks"
 msgstr "alle … Wochen"
 
+#: chores/models.py:45
 msgid "open"
 msgstr "offen"
 
+#: chores/models.py:46
 msgid "done"
 msgstr "erledigt"
 
+#: chores/models.py:47
 msgid "skipped"
 msgstr "ausgelassen"
 
+#: chores/services.py:110
 msgid "Only WG members can change the Putzplan."
 msgstr "Nur WG-Mitglieder können den Putzplan ändern."
 
+#: chores/services.py:138
 msgid "Only open tasks can be taken over."
 msgstr "Nur offene Aufgaben können übernommen werden."
 
+#: chores/services.py:153
 msgid "Only the person it's planned for or an admin can skip it."
 msgstr "Nur die eingeteilte Person oder ein Admin kann sie auslassen."
 
+#: chores/services.py:155
 msgid "Only open tasks can be skipped."
 msgstr "Nur offene Aufgaben können ausgelassen werden."
 
+#: chores/services.py:168
 msgid "Only the person involved or an admin can undo this."
 msgstr "Nur die beteiligte Person oder ein Admin kann das rückgängig machen."
 
+#: chores/services.py:187
 msgid "You can't change past weeks."
 msgstr "Vergangene Wochen kannst du nicht ändern."
 
+#: chores/views.py:86
 msgid "Past weeks can't be changed."
 msgstr "Vergangene Wochen können nicht geändert werden."
 
+#: chores/views.py:99
 msgid "Nice, marked as done."
 msgstr "Super, als erledigt markiert."
 
+#: chores/views.py:100
 msgid "It's yours now."
 msgstr "Die Aufgabe gehört jetzt dir."
 
+#: chores/views.py:102
 msgid "Skipped. It stays on the list for next time."
 msgstr "Ausgelassen. Sie bleibt für das nächste Mal auf der Liste."
 
+#: chores/views.py:104
 msgid "Back to open."
 msgstr "Wieder offen."
 
+#: chores/views.py:119
 msgid "Marked as away. Your tasks went to the others."
 msgstr "Als abwesend markiert. Deine Aufgaben gehen an die anderen."
 
+#: chores/views.py:120
 msgid "Welcome back."
 msgstr "Willkommen zurück."
 
+#: chores/views.py:130
 msgid "Chore added. It's in the plan from this week."
 msgstr "Aufgabe hinzugefügt. Sie steht ab dieser Woche im Plan."
 
+#: demo/middleware.py:35
 msgid "This is a read-only demo. Sign up to try it with your own WG."
 msgstr ""
 "Das ist eine Demo zum Anschauen. Registriere dich, um es mit deiner eigenen "
 "WG auszuprobieren."
 
+#: expenses/forms.py:21
 msgid "What for?"
 msgstr "Wofür?"
 
+#: expenses/forms.py:23
 msgid "e.g. Rewe groceries"
 msgstr "z. B. Einkauf bei Rewe"
 
+#: expenses/forms.py:26 expenses/forms.py:189
 msgid "Amount (€)"
 msgstr "Betrag (€)"
 
+#: expenses/forms.py:32 expenses/views.py:195
 msgid "Date"
 msgstr "Datum"
 
+#: expenses/forms.py:35 expenses/views.py:197
 msgid "Paid by"
 msgstr "Bezahlt von"
 
+#: expenses/forms.py:37 expenses/views.py:203
 msgid "Split"
 msgstr "Aufteilung"
 
+#: expenses/forms.py:42
 msgid "Receipt photo"
 msgstr "Foto vom Kassenbon"
 
+#: expenses/forms.py:47
 msgid "Remove current receipt"
 msgstr "Aktuellen Kassenbon entfernen"
 
+#: expenses/forms.py:153
 msgid "Day of the month"
 msgstr "Tag im Monat"
 
+#: expenses/forms.py:156
 msgid "Day 31 falls on the last day of shorter months."
 msgstr "Tag 31 fällt in kürzeren Monaten auf den letzten Tag."
 
+#: expenses/forms.py:164
 msgid "e.g. Internet"
 msgstr "z. B. Internet"
 
+#: expenses/forms.py:186
 msgid "From"
 msgstr "Von"
 
+#: expenses/forms.py:187
 msgid "To"
 msgstr "An"
 
+#: expenses/forms.py:208 expenses/services.py:208
 msgid "A payment needs two different people."
 msgstr "Eine Zahlung braucht zwei verschiedene Personen."
 
+#: expenses/models.py:33
 msgid "Receipts can be at most 4 MB."
 msgstr "Kassenbons dürfen höchstens 4 MB groß sein."
 
+#: expenses/models.py:43
 msgid "Equally"
 msgstr "Gleichmäßig"
 
+#: expenses/models.py:44
 msgid "By shares"
 msgstr "Nach Anteilen"
 
+#: expenses/models.py:45
 msgid "Exact amounts"
 msgstr "Genaue Beträge"
 
+#: expenses/models.py:52 expenses/models.py:215
 msgid "description"
 msgstr "Beschreibung"
 
+#: expenses/models.py:53
 msgid "date"
 msgstr "Datum"
 
+#: expenses/models.py:58
 msgid "receipt"
 msgstr "Kassenbon"
 
+#: expenses/models.py:143
 msgid "created"
 msgstr "hat erstellt"
 
+#: expenses/models.py:144
 msgid "edited"
 msgstr "hat bearbeitet"
 
+#: expenses/models.py:145
 msgid "deleted"
 msgstr "hat gelöscht"
 
+#: expenses/models.py:224
 msgid "day of month"
 msgstr "Tag im Monat"
 
+#: expenses/models.py:226
 msgid "Days after the end of a short month fall on its last day."
 msgstr "Tage nach dem Ende eines kurzen Monats fallen auf seinen letzten Tag."
 
+#: expenses/money.py:25 expenses/money.py:29
 msgid "Enter an amount like 12,50"
 msgstr "Gib einen Betrag wie 12,50 ein"
 
+#: expenses/money.py:32
 msgid "The amount must be more than 0"
 msgstr "Der Betrag muss größer als 0 sein"
 
+#: expenses/services.py:50
 msgid "Only WG members can change expenses."
 msgstr "Nur WG-Mitglieder können Ausgaben ändern."
 
+#: expenses/services.py:59
 msgid "Everyone in an expense must be a member of the WG."
 msgstr "Alle in einer Ausgabe müssen Mitglied der WG sein."
 
+#: expenses/services.py:146
 msgid "This expense was deleted."
 msgstr "Diese Ausgabe wurde gelöscht."
 
+#: expenses/services.py:197
 msgid "Only WG members can record payments."
 msgstr "Nur WG-Mitglieder können Zahlungen eintragen."
 
+#: expenses/services.py:200
 msgid ""
 "Only the two people involved or a WG admin can record or undo this payment."
 msgstr ""
 "Nur die beiden Beteiligten oder ein WG-Admin können diese Zahlung eintragen "
 "oder rückgängig machen."
 
+#: expenses/services.py:210
 msgid "The amount must be more than 0."
 msgstr "Der Betrag muss größer als 0 sein."
 
+#: expenses/services.py:215
 msgid "Both people must belong to this WG."
 msgstr "Beide Personen müssen zu dieser WG gehören."
 
+#: expenses/services.py:316
 msgid "Someone in this split moved out. Edit the amounts to continue."
 msgstr ""
 "Jemand in dieser Aufteilung ist ausgezogen. Passe die Beträge an, um "
 "weiterzumachen."
 
+#: expenses/services.py:325
 msgid "The payer moved out. Choose a new payer to continue."
 msgstr ""
 "Die zahlende Person ist ausgezogen. Wähle jemand anderen, um weiterzumachen."
 
+#: expenses/splits.py:30 expenses/splits.py:57
 msgid "The total must be more than 0."
 msgstr "Der Gesamtbetrag muss größer als 0 sein."
 
+#: expenses/splits.py:33
 msgid "Shares cannot be negative."
 msgstr "Anteile können nicht negativ sein."
 
+#: expenses/splits.py:37 expenses/splits.py:62
 msgid "Choose at least one person to share this."
 msgstr "Wähle mindestens eine Person zum Aufteilen."
 
+#: expenses/splits.py:60
 msgid "Amounts cannot be negative."
 msgstr "Beträge können nicht negativ sein."
 
+#: expenses/splits.py:71
 #, python-format
 msgid ""
 "The amounts add up to %(entered)s, but the total is %(total)s. %(diff)s is "
@@ -260,6 +346,7 @@ msgstr ""
 "Die Beträge ergeben %(entered)s, der Gesamtbetrag ist aber %(total)s. Es "
 "fehlen noch %(diff)s."
 
+#: expenses/splits.py:74
 #, python-format
 msgid ""
 "The amounts add up to %(entered)s, but the total is %(total)s. That is "
@@ -268,53 +355,68 @@ msgstr ""
 "Die Beträge ergeben %(entered)s, der Gesamtbetrag ist aber %(total)s. Das "
 "sind %(diff)s zu viel."
 
+#: expenses/views.py:89
 #, python-format
 msgid "Added “%(d)s” (%(a)s)."
 msgstr "„%(d)s“ hinzugefügt (%(a)s)."
 
+#: expenses/views.py:144
 msgid "Expense updated."
 msgstr "Ausgabe aktualisiert."
 
+#: expenses/views.py:158
 #, python-format
 msgid "Deleted “%(d)s”."
 msgstr "„%(d)s“ gelöscht."
 
+#: expenses/views.py:189
 msgid "Description"
 msgstr "Beschreibung"
 
+#: expenses/views.py:192 templates/expenses/_split_fields.html:12
 msgid "Amount"
 msgstr "Betrag"
 
+#: expenses/views.py:205
 msgid "Receipt"
 msgstr "Kassenbon"
 
+#: expenses/views.py:205 expenses/views.py:206
 msgid "yes"
 msgstr "ja"
 
+#: expenses/views.py:205 expenses/views.py:206
 msgid "no"
 msgstr "nein"
 
+#: expenses/views.py:275
 #, python-format
 msgid "Recorded: %(f)s paid %(t)s %(a)s."
 msgstr "Eingetragen: %(f)s hat %(t)s %(a)s gezahlt."
 
+#: expenses/views.py:290
 msgid "Payment undone."
 msgstr "Zahlung rückgängig gemacht."
 
+#: expenses/views.py:326
 msgid "Monthly cost saved."
 msgstr "Monatliche Kosten gespeichert."
 
+#: expenses/views.py:345
 msgid "Monthly cost updated."
 msgstr "Monatliche Kosten aktualisiert."
 
+#: reminders/services.py:101
 #, python-format
 msgid "Putzplan this week in %(wg)s"
 msgstr "Putzplan diese Woche in %(wg)s"
 
+#: reminders/services.py:170
 #, python-format
 msgid "You still owe money in %(wg)s"
 msgstr "Du schuldest noch Geld in %(wg)s"
 
+#: reminders/templates/reminders/debt.txt:1
 #, python-format
 msgid ""
 "Hi %(name)s,\n"
@@ -325,16 +427,20 @@ msgstr ""
 "\n"
 "du schuldest in %(wg_name)s noch %(amount)s."
 
+#: reminders/templates/reminders/debt.txt:5
 msgid "Suggested transfers:"
 msgstr "Vorgeschlagene Überweisungen:"
 
+#: reminders/templates/reminders/debt.txt:6
 #, python-format
 msgid "%(cents)s to %(to)s"
 msgstr "%(cents)s an %(to)s"
 
+#: reminders/templates/reminders/debt.txt:8
 msgid "Settle up:"
 msgstr "Abrechnen:"
 
+#: reminders/templates/reminders/putzplan.txt:1
 #, python-format
 msgid ""
 "Hi %(name)s,\n"
@@ -345,56 +451,144 @@ msgstr ""
 "\n"
 "das sind diese Woche deine Aufgaben in %(wg_name)s:"
 
+#: reminders/templates/reminders/putzplan.txt:7
 msgid "Open the Putzplan:"
 msgstr "Zum Putzplan:"
 
+#: shopping/forms.py:9
 msgid "Item"
 msgstr "Artikel"
 
+#: shopping/forms.py:11
 msgid "e.g. Hafermilch"
 msgstr "z. B. Hafermilch"
 
+#: shopping/forms.py:14
 msgid "How much"
 msgstr "Wie viel"
 
+#: shopping/forms.py:17
 msgid "e.g. 2 l"
 msgstr "z. B. 2 l"
 
+#: shopping/forms.py:23
 msgid "Total on the receipt (€)"
 msgstr "Summe auf dem Kassenbon (€)"
 
+#: shopping/models.py:14
 msgid "item"
 msgstr "Artikel"
 
+#: shopping/models.py:15
 msgid "how much"
 msgstr "wie viel"
 
+#: shopping/services.py:15
 msgid "Only WG members can change the shopping list."
 msgstr "Nur WG-Mitglieder können die Einkaufsliste ändern."
 
+#: shopping/services.py:22
 msgid "What should we buy?"
 msgstr "Was sollen wir kaufen?"
 
+#: shopping/services.py:33 shopping/services.py:45
 msgid "This item is already part of an expense."
 msgstr "Dieser Artikel gehört schon zu einer Ausgabe."
 
+#: shopping/services.py:51
 #, python-format
 msgid "Shopping: %(items)s"
 msgstr "Einkauf: %(items)s"
 
+#: shopping/services.py:67
 msgid "Choose bought items that aren't billed yet."
 msgstr "Wähle gekaufte Artikel, die noch nicht abgerechnet sind."
 
+#: shopping/views.py:45
 msgid "Write what to buy."
 msgstr "Schreib, was gekauft werden soll."
 
+#: shopping/views.py:88
 #, python-format
 msgid "Added as an expense: %(a)s, split between everyone."
 msgstr "Als Ausgabe eingetragen: %(a)s, auf alle aufgeteilt."
 
-msgid "Delete account"
-msgstr "Konto löschen"
+#: templates/400.html:3
+msgid "Bad request"
+msgstr "Fehlerhafte Anfrage"
 
+#: templates/400.html:5
+msgid "Something was wrong with that request"
+msgstr "Mit dieser Anfrage stimmte etwas nicht"
+
+#: templates/400.html:7
+msgid "Please go back and try again."
+msgstr "Bitte geh zurück und versuch es noch einmal."
+
+#: templates/400.html:8 templates/403.html:8 templates/403_csrf.html:11
+#: templates/404.html:8 templates/500.html:11
+#: templates/registration/password_change_done.html:8
+#: templates/wgs/join_invalid.html:6
+msgid "Back to your WGs"
+msgstr "Zurück zu deinen WGs"
+
+#: templates/403.html:3 templates/403.html:5
+#| msgid "Access:"
+msgid "No access"
+msgstr "Kein Zugriff"
+
+#: templates/403.html:7
+#| msgid "You are not a member of this WG."
+msgid "You're not allowed to do this."
+msgstr "Das darfst du nicht."
+
+#: templates/403_csrf.html:3 templates/403_csrf.html:5
+msgid "This form expired"
+msgstr "Dieses Formular ist abgelaufen"
+
+#: templates/403_csrf.html:7
+msgid ""
+"The page was open for too long, or cookies are blocked in your browser. "
+"Nothing was saved."
+msgstr ""
+"Die Seite war zu lange offen, oder dein Browser blockiert Cookies. Es wurde "
+"nichts gespeichert."
+
+#: templates/403_csrf.html:8
+msgid "Reload the page and send the form again."
+msgstr "Lade die Seite neu und schick das Formular noch einmal ab."
+
+#: templates/403_csrf.html:13 templates/base.html:22
+#: templates/registration/login.html:3 templates/registration/login.html:5
+#: templates/registration/login.html:10
+#: templates/registration/password_reset_complete.html:8
+#: templates/registration/signup.html:13
+msgid "Log in"
+msgstr "Anmelden"
+
+#: templates/404.html:3 templates/404.html:5
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: templates/404.html:7
+msgid "This page doesn't exist, or it belongs to a WG you're not a member of."
+msgstr ""
+"Diese Seite gibt es nicht, oder sie gehört zu einer WG, in der du nicht "
+"Mitglied bist."
+
+#: templates/500.html:5
+msgid "Server error"
+msgstr "Serverfehler"
+
+#: templates/500.html:8
+msgid "Something went wrong on our side"
+msgstr "Bei uns ist etwas schiefgelaufen"
+
+#: templates/500.html:10
+msgid "Nothing you did caused this. Please try again in a moment."
+msgstr "Das lag nicht an dir. Bitte versuch es gleich noch einmal."
+
+#: templates/accounts/delete.html:7
 msgid ""
 "This removes you from all your WGs, signs you out and makes your login "
 "unusable. This cannot be undone."
@@ -402,6 +596,7 @@ msgstr ""
 "Damit verlässt du alle deine WGs, wirst abgemeldet und kannst dich nicht "
 "mehr anmelden. Das lässt sich nicht rückgängig machen."
 
+#: templates/accounts/delete.html:8
 #, python-format
 msgid ""
 "Expenses, payments and history you shared with your flatmates stay, so their"
@@ -418,128 +613,167 @@ msgstr ""
 "Beschreibungen von Ausgaben oder Einkaufsartikel, wird nicht automatisch "
 "bereinigt; schreib an %(contact_email)s, wenn dort etwas weg soll."
 
+#: templates/accounts/delete.html:9
 msgid "Want a copy first?"
 msgstr "Vorher eine Kopie?"
 
+#: templates/accounts/delete.html:9 templates/base.html:56
+#: templates/privacy.html:31
 msgid "Download my data"
 msgstr "Meine Daten herunterladen"
 
+#: templates/accounts/delete.html:13
 msgid "You still have an open balance. Settle up first in:"
 msgstr "Du hast noch einen offenen Saldo. Rechne zuerst ab in:"
 
+#: templates/accounts/delete.html:20
 msgid "Delete my account"
 msgstr "Mein Konto löschen"
 
+#: templates/base.html:19
 msgid "Log out"
 msgstr "Abmelden"
 
-msgid "Log in"
-msgstr "Anmelden"
-
+#: templates/base.html:23 templates/base.html:43
+#: templates/registration/signup.html:3 templates/registration/signup.html:10
 msgid "Sign up"
 msgstr "Registrieren"
 
+#: templates/base.html:29
 msgid "Language"
 msgstr "Sprache"
 
+#: templates/base.html:42
 msgid "Demo WG — read-only. Data resets every night."
 msgstr ""
 "Demo-WG – nur zum Anschauen. Die Daten werden jede Nacht zurückgesetzt."
 
+#: templates/base.html:44
 msgid "to try it with your own WG."
 msgstr "um es mit deiner eigenen WG auszuprobieren."
 
+#: templates/base.html:54 templates/privacy.html:3 templates/privacy.html:5
 msgid "Privacy"
 msgstr "Datenschutz"
 
+#: templates/chores/manage.html:3 templates/chores/manage.html:6
 msgid "Chores"
 msgstr "Aufgaben"
 
+#: templates/chores/manage.html:5 templates/chores/plan.html:3
+#: templates/chores/plan.html:6 templates/wgs/wg_detail.html:10
 msgid "Putzplan"
 msgstr "Putzplan"
 
+#: templates/chores/manage.html:14
 msgid "every week"
 msgstr "jede Woche"
 
+#: templates/chores/manage.html:14
 #, python-format
 msgid "every %(n)s weeks"
 msgstr "alle %(n)s Wochen"
 
+#: templates/chores/manage.html:14
 msgid "archived"
 msgstr "archiviert"
 
+#: templates/chores/manage.html:18
 msgid "Archive"
 msgstr "Archivieren"
 
+#: templates/chores/manage.html:18
 msgid "Restore"
 msgstr "Wiederherstellen"
 
+#: templates/chores/manage.html:25
 msgid "Add a chore"
 msgstr "Aufgabe hinzufügen"
 
+#: templates/chores/manage.html:29 templates/shopping/list.html:11
 msgid "Add"
 msgstr "Hinzufügen"
 
+#: templates/chores/plan.html:9
 msgid "Previous week"
 msgstr "Vorherige Woche"
 
+#: templates/chores/plan.html:11
 msgid "This week"
 msgstr "Diese Woche"
 
+#: templates/chores/plan.html:14
 msgid "Next week"
 msgstr "Nächste Woche"
 
+#: templates/chores/plan.html:24
 #, python-format
 msgid "done by %(name)s"
 msgstr "erledigt von %(name)s"
 
+#: templates/chores/plan.html:25
 #, python-format
 msgid "skipped · %(name)s still owes it"
 msgstr "ausgelassen · %(name)s schuldet sie noch"
 
+#: templates/chores/plan.html:26 templates/wgs/wg_detail.html:21
 msgid "you"
 msgstr "du"
 
+#: templates/chores/plan.html:27
 #, python-format
 msgid "instead of %(name)s"
 msgstr "statt %(name)s"
 
+#: templates/chores/plan.html:34
 msgid "Done"
 msgstr "Erledigt"
 
+#: templates/chores/plan.html:37
 msgid "I'll do it"
 msgstr "Mach ich"
 
+#: templates/chores/plan.html:41
 msgid "Skip"
 msgstr "Auslassen"
 
+#: templates/chores/plan.html:45 templates/expenses/settle.html:70
 msgid "Undo"
 msgstr "Rückgängig"
 
+#: templates/chores/plan.html:53
 msgid "No chores yet."
 msgstr "Noch keine Aufgaben."
 
+#: templates/chores/plan.html:53
 msgid "Add kitchen, bathroom, trash…"
 msgstr "Küche, Bad, Müll hinzufügen…"
 
+#: templates/chores/plan.html:55
 msgid "Nothing due this week."
 msgstr "Diese Woche ist nichts fällig."
 
+#: templates/chores/plan.html:57
 msgid "No plan was made for this week."
 msgstr "Für diese Woche gab es keinen Plan."
 
+#: templates/chores/plan.html:61
 msgid "Away:"
 msgstr "Abwesend:"
 
+#: templates/chores/plan.html:70
 msgid "I'm home this week after all"
 msgstr "Ich bin diese Woche doch da"
 
+#: templates/chores/plan.html:73
 msgid "I'm away this week"
 msgstr "Ich bin diese Woche weg"
 
+#: templates/chores/plan.html:78
 msgid "Fairness"
 msgstr "Fairness"
 
+#: templates/chores/plan.html:79
 msgid ""
 "Everyone owes an equal share of the tasks of each week they're home. Skipped"
 " tasks stay owed; taking over someone's task counts for you."
@@ -548,110 +782,152 @@ msgstr ""
 "sind. Ausgelassene Aufgaben bleiben offen; wer eine Aufgabe übernimmt, "
 "bekommt sie angerechnet."
 
+#: templates/chores/plan.html:81 templates/expenses/_split_fields.html:9
 msgid "Who"
 msgstr "Wer"
 
+#: templates/chores/plan.html:81
 msgid "Tasks done"
 msgstr "Erledigt"
 
+#: templates/chores/plan.html:81
 msgid "Owes"
 msgstr "Schuldet"
 
+#: templates/chores/plan.html:93
 msgid "Manage chores"
 msgstr "Aufgaben verwalten"
 
+#: templates/expenses/_split_fields.html:10
 msgid "In"
 msgstr "Dabei"
 
+#: templates/expenses/_split_fields.html:11
 msgid "Shares"
 msgstr "Anteile"
 
+#: templates/expenses/detail.html:5 templates/expenses/form.html:5
+#: templates/expenses/list.html:3 templates/expenses/list.html:6
+#: templates/expenses/recurring_list.html:5 templates/expenses/settle.html:5
+#: templates/wgs/wg_detail.html:8
 msgid "Expenses"
 msgstr "Ausgaben"
 
+#: templates/expenses/detail.html:9
 #, python-format
 msgid "Deleted by %(name)s on %(date)s. It no longer counts towards balances."
 msgstr ""
 "Gelöscht von %(name)s am %(date)s. Sie zählt nicht mehr zu den Salden."
 
+#: templates/expenses/detail.html:16 templates/expenses/list.html:36
 #, python-format
 msgid "paid by %(name)s"
 msgstr "bezahlt von %(name)s"
 
+#: templates/expenses/detail.html:25
 msgid "View receipt"
 msgstr "Kassenbon ansehen"
 
+#: templates/expenses/detail.html:31
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: templates/expenses/detail.html:33
 msgid "Delete this expense? It stays in the history."
 msgstr "Diese Ausgabe löschen? Sie bleibt im Verlauf."
 
+#: templates/expenses/detail.html:35
 msgid "Delete"
 msgstr "Löschen"
 
+#: templates/expenses/detail.html:40
 msgid "History"
 msgstr "Verlauf"
 
+#: templates/expenses/detail.html:46
 msgid "Someone"
 msgstr "Jemand"
 
+#: templates/expenses/form.html:3 templates/expenses/form.html:6
 msgid "Edit expense"
 msgstr "Ausgabe bearbeiten"
 
+#: templates/expenses/form.html:3 templates/expenses/form.html:6
+#: templates/expenses/list.html:14 templates/wgs/wg_detail.html:9
 msgid "Add expense"
 msgstr "Ausgabe eintragen"
 
+#: templates/expenses/form.html:21
 msgid "This file is too big. Receipts can be at most 4 MB."
 msgstr "Diese Datei ist zu groß. Kassenbons dürfen höchstens 4 MB groß sein."
 
+#: templates/expenses/form.html:23
 msgid "Current receipt"
 msgstr "Aktueller Kassenbon"
 
+#: templates/expenses/form.html:28 templates/expenses/recurring_form.html:18
 msgid "Save"
 msgstr "Speichern"
 
+#: templates/expenses/form.html:30
 msgid "Save and add another"
 msgstr "Speichern und weitere eintragen"
 
+#: templates/expenses/list.html:9
 #, python-format
 msgid "You get back %(a)s."
 msgstr "Du bekommst %(a)s zurück."
 
+#: templates/expenses/list.html:10
 #, python-format
 msgid "You owe %(a)s."
 msgstr "Du schuldest %(a)s."
 
+#: templates/expenses/list.html:11
 msgid "You are settled up."
 msgstr "Du bist quitt."
 
+#: templates/expenses/list.html:15 templates/expenses/settle.html:3
+#: templates/expenses/settle.html:6
 msgid "Settle up"
 msgstr "Abrechnen"
 
+#: templates/expenses/list.html:16 templates/expenses/recurring_form.html:5
+#: templates/expenses/recurring_list.html:3
+#: templates/expenses/recurring_list.html:6
 msgid "Monthly costs"
 msgstr "Monatliche Kosten"
 
+#: templates/expenses/list.html:19 templates/expenses/settle.html:44
 msgid "Balances"
 msgstr "Salden"
 
+#: templates/expenses/list.html:23 templates/expenses/settle.html:48
 msgid "moved out"
 msgstr "ausgezogen"
 
+#: templates/expenses/list.html:29
 msgid "Recent"
 msgstr "Zuletzt"
 
+#: templates/expenses/list.html:43
 msgid "No expenses yet."
 msgstr "Noch keine Ausgaben."
 
+#: templates/expenses/recurring_form.html:3
 msgid "Monthly cost"
 msgstr "Monatliche Kosten"
 
+#: templates/expenses/recurring_form.html:6
 msgid "Edit monthly cost"
 msgstr "Monatliche Kosten bearbeiten"
 
+#: templates/expenses/recurring_form.html:6
+#: templates/expenses/recurring_list.html:8
 msgid "Add monthly cost"
 msgstr "Monatliche Kosten hinzufügen"
 
+#: templates/expenses/recurring_list.html:7
 msgid ""
 "Internet, Rundfunkbeitrag, electricity: added as an expense automatically "
 "every month."
@@ -659,66 +935,84 @@ msgstr ""
 "Internet, Rundfunkbeitrag, Strom: jeden Monat automatisch als Ausgabe "
 "eingetragen."
 
+#: templates/expenses/recurring_list.html:18
 #, python-format
 msgid "every month on day %(day)s · paid by %(name)s"
 msgstr "jeden Monat am %(day)s. · bezahlt von %(name)s"
 
+#: templates/expenses/recurring_list.html:19
 msgid "paused"
 msgstr "pausiert"
 
+#: templates/expenses/recurring_list.html:25
 msgid "Pause"
 msgstr "Pausieren"
 
+#: templates/expenses/recurring_list.html:25
 msgid "Resume"
 msgstr "Fortsetzen"
 
+#: templates/expenses/recurring_list.html:31
 msgid "No monthly costs yet."
 msgstr "Noch keine monatlichen Kosten."
 
+#: templates/expenses/settle.html:9
 #, python-format
 msgid "One transfer clears every debt:"
 msgid_plural "These %(n)s transfers clear every debt:"
 msgstr[0] "Eine Überweisung gleicht alle Schulden aus:"
 msgstr[1] "Diese %(n)s Überweisungen gleichen alle Schulden aus:"
 
+#: templates/expenses/settle.html:23
 msgid "Mark as paid"
 msgstr "Als bezahlt markieren"
 
+#: templates/expenses/settle.html:26
 #, python-format
 msgid "%(a)s or %(b)s can mark this"
 msgstr "%(a)s oder %(b)s können das markieren"
 
+#: templates/expenses/settle.html:32
 msgid "Everyone is settled up. 🎉"
 msgstr "Alle sind quitt. 🎉"
 
+#: templates/expenses/settle.html:36
 msgid "Record a different payment"
 msgstr "Andere Zahlung eintragen"
 
+#: templates/expenses/settle.html:40
 msgid "Record payment"
 msgstr "Zahlung eintragen"
 
+#: templates/expenses/settle.html:54
 msgid "Recorded payments"
 msgstr "Eingetragene Zahlungen"
 
+#: templates/expenses/settle.html:62
 #, python-format
 msgid "recorded by %(name)s"
 msgstr "eingetragen von %(name)s"
 
+#: templates/expenses/settle.html:63
 #, python-format
 msgid "undone by %(name)s"
 msgstr "rückgängig gemacht von %(name)s"
 
+#: templates/expenses/settle.html:68
 msgid "Undo this payment? Balances go back to before it."
 msgstr ""
 "Diese Zahlung rückgängig machen? Die Salden gehen auf den Stand davor "
 "zurück."
 
+#: templates/expenses/settle.html:77
 msgid "No payments recorded yet."
 msgstr "Noch keine Zahlungen eingetragen."
 
+#: templates/privacy.html:7
 msgid "What we store"
 msgstr "Was wir speichern"
 
+#: templates/privacy.html:8
 msgid ""
 "Your account: name, e-mail address, language and a password hash (never the "
 "password itself). The data you and your flatmates enter: expenses, receipt "
@@ -730,18 +1024,18 @@ msgstr ""
 "Fotos von Kassenbons, Zahlungen, den Putzplan und die Einkaufsliste. Ein "
 "Protokoll der Erinnerungs-E-Mails, die wir dir geschickt haben."
 
-msgid "Why"
-msgstr "Warum"
-
+#: templates/privacy.html:11
 msgid ""
 "To run the app for your WG (GDPR Art. 6(1)(b), performance of a contract)."
 msgstr ""
 "Um die App für deine WG zu betreiben (Art. 6 Abs. 1 lit. b DSGVO, "
 "Vertragserfüllung)."
 
+#: templates/privacy.html:13
 msgid "Who sees it"
 msgstr "Wer es sieht"
 
+#: templates/privacy.html:14
 msgid ""
 "Only the members of the same WG. Nobody else. There are no ads, no tracking "
 "and no analytics."
@@ -749,9 +1043,11 @@ msgstr ""
 "Nur die Mitglieder derselben WG. Sonst niemand. Keine Werbung, kein "
 "Tracking, keine Analyse."
 
+#: templates/privacy.html:16
 msgid "Cookies"
 msgstr "Cookies"
 
+#: templates/privacy.html:17
 msgid ""
 "Only the session cookie, the CSRF cookie and the language cookie. No "
 "tracking cookies."
@@ -759,25 +1055,31 @@ msgstr ""
 "Nur das Sitzungs-Cookie, das CSRF-Cookie und das Sprach-Cookie. Keine "
 "Tracking-Cookies."
 
+#: templates/privacy.html:19
 msgid "E-mails"
 msgstr "E-Mails"
 
+#: templates/privacy.html:20
 msgid "We only send the Putzplan reminder and the reminder about open debts."
 msgstr ""
 "Wir schicken nur die Putzplan-Erinnerung und die Erinnerung an offene "
 "Schulden."
 
+#: templates/privacy.html:22
 msgid "Where it lives"
 msgstr "Wo es liegt"
 
+#: templates/privacy.html:23
 msgid "On the server that runs this app. Backups are kept on the same server."
 msgstr ""
 "Auf dem Server, auf dem diese App läuft. Backups liegen auf demselben "
 "Server."
 
+#: templates/privacy.html:25
 msgid "How long"
 msgstr "Wie lange"
 
+#: templates/privacy.html:26
 msgid ""
 "As long as your account exists. When you delete your account, you are "
 "removed from your WGs and your name, e-mail address and password are erased,"
@@ -796,21 +1098,27 @@ msgstr ""
 "automatisch bereinigt; schreib an die Kontaktadresse unten, wenn dort etwas "
 "weg soll."
 
+#: templates/privacy.html:28
 msgid "Your rights"
 msgstr "Deine Rechte"
 
+#: templates/privacy.html:30
 msgid "Access:"
 msgstr "Auskunft:"
 
+#: templates/privacy.html:31
 msgid "log in and use “Download my data”."
 msgstr "melde dich an und nutze „Meine Daten herunterladen“."
 
+#: templates/privacy.html:32
 msgid "Deletion:"
 msgstr "Löschung:"
 
+#: templates/privacy.html:33
 msgid "log in and use “Delete account”."
 msgstr "melde dich an und nutze „Konto löschen“."
 
+#: templates/privacy.html:34
 #, python-format
 msgid ""
 "Correction and anything else: write to %(contact_email)s, the person running"
@@ -819,18 +1127,25 @@ msgstr ""
 "Berichtigung und alles andere: schreib an %(contact_email)s, die Person, die"
 " diese WG-Manager-Instanz betreibt."
 
+#: templates/registration/login.html:11
+#: templates/registration/password_reset_form.html:3
+#: templates/registration/password_reset_form.html:5
 msgid "Forgot your password?"
 msgstr "Passwort vergessen?"
 
+#: templates/registration/login.html:13
 msgid "New here?"
 msgstr "Neu hier?"
 
+#: templates/registration/login.html:14 templates/registration/signup.html:5
 msgid "Create an account"
 msgstr "Konto erstellen"
 
+#: templates/registration/login.html:17
 msgid "Just looking? Try the demo"
 msgstr "Nur mal schauen? Probier die Demo"
 
+#: templates/registration/login.html:18
 msgid ""
 "Open a ready-made WG with expenses, a Putzplan and a shopping list. No sign-"
 "up needed. It is read-only and resets every night."
@@ -838,43 +1153,59 @@ msgstr ""
 "Öffne eine fertige WG mit Ausgaben, Putzplan und Einkaufsliste. Ohne "
 "Registrierung. Nur zum Anschauen, jede Nacht zurückgesetzt."
 
+#: templates/registration/login.html:21
 msgid "Try the demo"
 msgstr "Demo ansehen"
 
+#: templates/registration/password_change_done.html:3
+#: templates/registration/password_change_done.html:5
+#: templates/registration/password_reset_complete.html:3
+#: templates/registration/password_reset_complete.html:5
 msgid "Password changed"
 msgstr "Passwort geändert"
 
+#: templates/registration/password_change_done.html:7
 msgid "Your new password is set."
 msgstr "Dein neues Passwort ist gesetzt."
 
-msgid "Back to your WGs"
-msgstr "Zurück zu deinen WGs"
-
+#: templates/registration/password_change_form.html:3
+#: templates/registration/password_change_form.html:5
 msgid "Change password"
 msgstr "Passwort ändern"
 
+#: templates/registration/password_change_form.html:9
+#: templates/registration/password_reset_confirm.html:10
 msgid "Save new password"
 msgstr "Neues Passwort speichern"
 
+#: templates/registration/password_reset_complete.html:7
 msgid "Your new password is set. You can log in with it now."
 msgstr "Dein neues Passwort ist gesetzt. Du kannst dich jetzt damit anmelden."
 
+#: templates/registration/password_reset_confirm.html:3
+#: templates/registration/password_reset_confirm.html:6
 msgid "Choose a new password"
 msgstr "Neues Passwort wählen"
 
+#: templates/registration/password_reset_confirm.html:13
 msgid "This link doesn't work any more"
 msgstr "Dieser Link funktioniert nicht mehr"
 
+#: templates/registration/password_reset_confirm.html:15
 msgid "Password links can be used once and expire after a few days."
 msgstr ""
 "Passwort-Links funktionieren nur einmal und laufen nach ein paar Tagen ab."
 
+#: templates/registration/password_reset_confirm.html:16
 msgid "Send a new link"
 msgstr "Neuen Link senden"
 
+#: templates/registration/password_reset_done.html:3
+#: templates/registration/password_reset_done.html:5
 msgid "Check your inbox"
 msgstr "Schau in dein Postfach"
 
+#: templates/registration/password_reset_done.html:7
 msgid ""
 "If an account exists for that address, an e-mail with a link to choose a new"
 " password is on its way. It can take a minute."
@@ -882,6 +1213,7 @@ msgstr ""
 "Wenn es zu dieser Adresse ein Konto gibt, ist eine E-Mail mit einem Link für"
 " ein neues Passwort unterwegs. Das kann eine Minute dauern."
 
+#: templates/registration/password_reset_done.html:8
 msgid ""
 "Nothing arrived? Check your spam folder, or make sure you used the address "
 "you signed up with."
@@ -889,9 +1221,12 @@ msgstr ""
 "Nichts angekommen? Schau im Spam-Ordner nach oder prüfe, ob du die Adresse "
 "benutzt hast, mit der du dich registriert hast."
 
+#: templates/registration/password_reset_done.html:10
+#: templates/registration/password_reset_form.html:12
 msgid "Back to log in"
 msgstr "Zurück zur Anmeldung"
 
+#: templates/registration/password_reset_email.html:1
 #, python-format
 msgid ""
 "Hi %(name)s,\n"
@@ -904,6 +1239,7 @@ msgstr ""
 "jemand (hoffentlich du) möchte das Passwort für dein WG-Manager-Konto zurücksetzen.\n"
 "Wähle hier ein neues:"
 
+#: templates/registration/password_reset_email.html:8
 msgid ""
 "The link works once and expires after a few days. If you didn't ask for "
 "this, ignore this e-mail: your password stays as it is."
@@ -912,6 +1248,7 @@ msgstr ""
 "nicht angefordert hast, ignoriere diese E-Mail: dein Passwort bleibt, wie es"
 " ist."
 
+#: templates/registration/password_reset_form.html:6
 msgid ""
 "Enter the e-mail address you signed up with. We'll send you a link to choose"
 " a new password."
@@ -919,42 +1256,55 @@ msgstr ""
 "Gib die E-Mail-Adresse ein, mit der du dich registriert hast. Wir schicken "
 "dir einen Link, mit dem du ein neues Passwort wählen kannst."
 
+#: templates/registration/password_reset_form.html:10
 msgid "Send the link"
 msgstr "Link senden"
 
+#: templates/registration/password_reset_subject.txt:1
 msgid "Your new WG Manager password"
 msgstr "Dein neues WG-Manager-Passwort"
 
+#: templates/registration/signup.html:12
 msgid "Already have an account?"
 msgstr "Schon ein Konto?"
 
+#: templates/shopping/list.html:3 templates/shopping/list.html:6
+#: templates/wgs/wg_detail.html:11
 msgid "Shopping list"
 msgstr "Einkaufsliste"
 
+#: templates/shopping/list.html:20
 #, python-format
 msgid "Mark %(n)s as bought"
 msgstr "%(n)s als gekauft markieren"
 
+#: templates/shopping/list.html:22
 #, python-format
 msgid "added by %(name)s"
 msgstr "hinzugefügt von %(name)s"
 
+#: templates/shopping/list.html:26 templates/wgs/wg_detail.html:27
 msgid "Remove"
 msgstr "Entfernen"
 
+#: templates/shopping/list.html:32
 msgid "Nothing to buy. 🛒"
 msgstr "Nichts zu kaufen. 🛒"
 
+#: templates/shopping/list.html:36
 msgid "In the basket"
 msgstr "Im Einkaufskorb"
 
+#: templates/shopping/list.html:45
 #, python-format
 msgid "bought by %(name)s"
 msgstr "gekauft von %(name)s"
 
+#: templates/shopping/list.html:47
 msgid "Put back"
 msgstr "Zurücklegen"
 
+#: templates/shopping/list.html:52
 msgid ""
 "Creates one expense paid by you and split equally between everyone in the "
 "WG."
@@ -962,16 +1312,20 @@ msgstr ""
 "Erstellt eine Ausgabe, die du bezahlt hast, gleichmäßig aufgeteilt auf alle "
 "in der WG."
 
+#: templates/shopping/list.html:53
 msgid "Add as expense"
 msgstr "Als Ausgabe eintragen"
 
+#: templates/shopping/list.html:58
 msgid "Already billed"
 msgstr "Schon abgerechnet"
 
+#: templates/wgs/join.html:4
 #, python-format
 msgid "Join %(wg)s?"
 msgstr "%(wg)s beitreten?"
 
+#: templates/wgs/join.html:7
 #, python-format
 msgid ""
 "%(name)s invited you to share expenses, the Putzplan and the shopping list."
@@ -979,103 +1333,133 @@ msgstr ""
 "%(name)s hat dich eingeladen, Ausgaben, Putzplan und Einkaufsliste zu "
 "teilen."
 
+#: templates/wgs/join.html:8
 msgid "Join WG"
 msgstr "WG beitreten"
 
+#: templates/wgs/join_invalid.html:4
 msgid "Invite link not valid"
 msgstr "Einladungslink ungültig"
 
+#: templates/wgs/join_invalid.html:5
 msgid "This link has expired or was replaced. Ask a WG admin for a new one."
 msgstr ""
 "Dieser Link ist abgelaufen oder wurde ersetzt. Frag einen WG-Admin nach "
 "einem neuen."
 
+#: templates/wgs/wg_detail.html:14
 msgid "Flatmates"
 msgstr "Mitbewohner*innen"
 
+#: templates/wgs/wg_detail.html:20 wgs/models.py:43
 msgid "Admin"
 msgstr "Admin"
 
+#: templates/wgs/wg_detail.html:25
 #, python-format
 msgid "Remove %(name)s from this WG?"
 msgstr "%(name)s aus dieser WG entfernen?"
 
+#: templates/wgs/wg_detail.html:35
 msgid "Invite a flatmate"
 msgstr "Mitbewohner*in einladen"
 
+#: templates/wgs/wg_detail.html:38
 #, python-format
 msgid "Anyone with this link can join until %(date)s."
 msgstr "Mit diesem Link kann bis %(date)s jede Person beitreten."
 
+#: templates/wgs/wg_detail.html:40
 msgid "Invite link"
 msgstr "Einladungslink"
 
+#: templates/wgs/wg_detail.html:41
 msgid "Copy"
 msgstr "Kopieren"
 
+#: templates/wgs/wg_detail.html:47
 msgid "Create a new link"
 msgstr "Neuen Link erstellen"
 
+#: templates/wgs/wg_detail.html:47
 msgid "Create invite link"
 msgstr "Einladungslink erstellen"
 
+#: templates/wgs/wg_detail.html:54
 msgid "Leave this WG? You need a new invite link to come back."
 msgstr ""
 "Diese WG verlassen? Um zurückzukommen, brauchst du einen neuen "
 "Einladungslink."
 
+#: templates/wgs/wg_detail.html:56
 msgid "Leave WG"
 msgstr "WG verlassen"
 
+#: templates/wgs/wg_list.html:4
 msgid "Your WGs"
 msgstr "Deine WGs"
 
+#: templates/wgs/wg_list.html:12
 msgid ""
 "You are not in a WG yet. Create one, or open an invite link from a flatmate."
 msgstr ""
 "Du bist noch in keiner WG. Gründe eine oder öffne einen Einladungslink."
 
+#: templates/wgs/wg_list.html:15
 msgid "Create a WG"
 msgstr "WG gründen"
 
+#: templates/wgs/wg_list.html:19
 msgid "Create"
 msgstr "Erstellen"
 
+#: wgs/models.py:44
 msgid "Member"
 msgstr "Mitglied"
 
+#: wgs/services.py:32
 msgid "Only WG admins can invite flatmates."
 msgstr "Nur WG-Admins können Leute einladen."
 
+#: wgs/services.py:43
 msgid "This invite link is invalid or has expired."
 msgstr "Dieser Einladungslink ist ungültig oder abgelaufen."
 
+#: wgs/services.py:66
 msgid "You are not a member of this WG."
 msgstr "Du bist kein Mitglied dieser WG."
 
+#: wgs/services.py:74
 msgid "Only WG admins can remove members."
 msgstr "Nur WG-Admins können Mitglieder entfernen."
 
+#: wgs/services.py:76
 msgid "Use 'Leave WG' to remove yourself."
 msgstr "Nutze „WG verlassen“, um dich selbst zu entfernen."
 
+#: wgs/services.py:78
 msgid "This person is no longer a member."
 msgstr "Diese Person ist kein Mitglied mehr."
 
+#: wgs/views.py:24
 msgid "WG created. Invite your flatmates next."
 msgstr "WG gegründet. Lade jetzt deine Mitbewohner*innen ein."
 
+#: wgs/views.py:55
 msgid "New invite link created. Older links no longer work."
 msgstr "Neuer Einladungslink erstellt. Ältere Links funktionieren nicht mehr."
 
+#: wgs/views.py:71
 #, python-format
 msgid "Welcome to %(wg)s!"
 msgstr "Willkommen in %(wg)s!"
 
+#: wgs/views.py:80
 #, python-format
 msgid "You left %(wg)s."
 msgstr "Du hast %(wg)s verlassen."
 
+#: wgs/views.py:95
 #, python-format
 msgid "%(name)s was removed."
 msgstr "%(name)s wurde entfernt."

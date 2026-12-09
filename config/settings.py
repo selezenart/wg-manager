@@ -102,6 +102,8 @@ AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "wgs:list"
 LOGOUT_REDIRECT_URL = "login"
+# Expired forms get a page in the site design, not Django's CSRF page.
+CSRF_FAILURE_VIEW = "config.errors.csrf_failure"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

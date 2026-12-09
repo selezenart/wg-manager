@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page not found" %} · WG Manager{% endblock %}
+{% block content %}
+<h1>{% translate "Page not found" %}</h1>
+<div class="card">
+  <p>{% translate "This page doesn't exist, or it belongs to a WG you're not a member of." %}</p>
+  <p><a class="button" href="{% url 'wgs:list' %}">{% translate "Back to your WGs" %}</a></p>
+</div>
+{% endblock %}

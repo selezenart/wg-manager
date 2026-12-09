@@ -10,6 +10,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="{% url 'wgs:list' %}">WG Manager</a>
+    {% block topnav %}
     <nav>
       {% if user.is_authenticated %}
         <span class="muted">{{ user.name }}</span>
@@ -21,6 +22,7 @@
         <a href="{% url 'login' %}">{% translate "Log in" %}</a>
         <a href="{% url 'signup' %}">{% translate "Sign up" %}</a>
       {% endif %}
+      {% if request %}
       <form method="post" action="{% url 'set_language' %}" class="inline">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
@@ -31,7 +33,9 @@
           {% endfor %}
         </select>
       </form>
+      {% endif %}
     </nav>
+    {% endblock %}
   </header>
   {% if is_demo %}
     <p class="demo-banner" role="note">

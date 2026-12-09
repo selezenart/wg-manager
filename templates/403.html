@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "No access" %} · WG Manager{% endblock %}
+{% block content %}
+<h1>{% translate "No access" %}</h1>
+<div class="card">
+  <p>{% if exception %}{{ exception }}{% else %}{% translate "You're not allowed to do this." %}{% endif %}</p>
+  <p><a class="button" href="{% url 'wgs:list' %}">{% translate "Back to your WGs" %}</a></p>
+</div>
+{% endblock %}

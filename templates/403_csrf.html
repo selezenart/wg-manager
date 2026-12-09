@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "This form expired" %} · WG Manager{% endblock %}
+{% block content %}
+<h1>{% translate "This form expired" %}</h1>
+<div class="card">
+  <p>{% translate "The page was open for too long, or cookies are blocked in your browser. Nothing was saved." %}</p>
+  <p>{% translate "Reload the page and send the form again." %}</p>
+  <p>
+    {% if user.is_authenticated %}
+      <a class="button" href="{% url 'wgs:list' %}">{% translate "Back to your WGs" %}</a>
+    {% else %}
+      <a class="button" href="{% url 'login' %}">{% translate "Log in" %}</a>
+    {% endif %}
+  </p>
+</div>
+{% endblock %}

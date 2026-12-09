@@ -9,6 +9,10 @@ from config.health import healthz
 from config.jobs import run_job
 from demo import views as demo_views
 
+admin.site.site_header = "WG Manager admin"
+admin.site.site_title = "WG Manager admin"
+admin.site.index_title = "WG Manager"
+
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="wgs:list", permanent=False)),
     path("admin/", admin.site.urls),

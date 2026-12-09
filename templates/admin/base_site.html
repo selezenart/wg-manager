@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% comment %}Django admin in the site's colours (green accent, warm light background).{% endcomment %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:"WG Manager admin" }}{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  :root, html[data-theme="light"], html[data-theme="dark"] {
+    --primary: #2f6f4f;
+    --secondary: #24573e;
+    --accent: #e8f0eb;
+    --primary-fg: #ffffff;
+    --header-color: #e8f0eb;
+    --header-branding-color: #ffffff;
+    --header-bg: #2f6f4f;
+    --header-link-color: #ffffff;
+    --breadcrumbs-bg: #24573e;
+    --breadcrumbs-link-fg: #e8f0eb;
+    --link-fg: #2f6f4f;
+    --link-hover-color: #24573e;
+    --link-selected-fg: #24573e;
+    --button-bg: #2f6f4f;
+    --button-hover-bg: #24573e;
+    --default-button-bg: #24573e;
+    --default-button-hover-bg: #1b4430;
+    --body-bg: #fafaf7;
+    --body-fg: #1d1d1b;
+    --body-quiet-color: #6b6b66;
+    --hairline-color: #e2e2dc;
+    --border-color: #e2e2dc;
+    --darkened-bg: #f2f2ec;
+    --selected-bg: #e8f0eb;
+    --selected-row: #f3f7f4;
+    --font-family-primary: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  #header { border-bottom: 0; }
+  .theme-toggle { display: none; }
+</style>
+{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:"WG Manager admin" }}</a></div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+{% block nav-global %}{% endblock %}
