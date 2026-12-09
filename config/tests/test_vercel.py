@@ -281,3 +281,17 @@ def test_build_logs_which_database_it_migrates(monkeypatch, capsys):
     assert "database endpoint: ep-cool" in out
     assert "s3cret" not in out
     assert "user" not in out.replace("vercel_build", "")
+
+
+def test_skipped_preview_still_names_its_database(monkeypatch, capsys):
+    run = _build(
+        monkeypatch,
+        VERCEL_ENV="preview",
+        DATABASE_URL="postgres://user:s3cret@ep-branch-pooler.eu-central-1.aws.neon.tech/db",
+        DATABASE_URL_UNPOOLED="postgres://user:s3cret@ep-branch.eu-central-1.aws.neon.tech/db",
+    )
+    out = capsys.readouterr().out
+    assert not run.called
+    assert "database endpoint: ep-branch" in out
+    assert "skipping migrations" in out
+    assert "s3cret" not in out

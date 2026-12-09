@@ -24,20 +24,22 @@ def main():
     if not os.environ.get("DATABASE_URL"):
         print("vercel_build: no DATABASE_URL, skipping migrations")
         return
-    if env != "production" and os.environ.get("MIGRATE_ON_PREVIEW") != "1":
-        print(f"vercel_build: VERCEL_ENV={env or 'unset'}, skipping migrations")
-        return
     # The app talks to Neon through its connection pooler (PgBouncer, transaction
     # mode); schema changes need a direct connection, so use the unpooled URL.
     run_env = dict(os.environ)
     if os.environ.get("DATABASE_URL_UNPOOLED"):
         run_env["DATABASE_URL"] = os.environ["DATABASE_URL_UNPOOLED"]
     target = endpoint(run_env["DATABASE_URL"])
+    if env != "production" and os.environ.get("MIGRATE_ON_PREVIEW") != "1":
+        print(
+            f"vercel_build: VERCEL_ENV={env or 'unset'}, database endpoint: {target}, "
+            "skipping migrations"
+        )
+        return
     print(f"vercel_build: running migrations, database endpoint: {target}")
     subprocess.run(
         [sys.executable, "manage.py", "migrate", "--noinput"], check=True, env=run_env
     )
-
 
 if __name__ == "__main__":
     main()
